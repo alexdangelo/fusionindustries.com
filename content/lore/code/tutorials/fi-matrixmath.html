@@ -1,0 +1,440 @@
+<html><head><title>:: Fusion Industries :: Crash Course in Linear Algebra ::</title>
+<meta http-equiv=pragma content=no-cache>
+<META name="description" content="Computer graphics research and development, tutorials, and demos">
+<META name="keywords" content="Game developer, Demos, OpenGL, DirectX, Graphics, Mp3, DOOM III, DOOM 3, GDC, E3, shaders, Cg, HLSL, research">
+<META name="copyright" content="(c)1998-2003 Fusion Industries">
+<style type=text/css>
+<!--
+a:link, a:visited { text-decoration: none }
+a:hover { text-decoration: underline overline }
+body           { font-family: Arial,Helvetica,Sans-Serif; margin-left: 0pt; margin-right: 0pt; margin-top: 0pt; margin-bottom: 0pt; scrollbar-face-color: 727272; scrollbar-shadow-color: #727272; scrollbar-highlight-color: #727272; scrollbar-3dlight-color: #A2A2A2; scrollbar-darkshadow-color: #424242; scrollbar-track-color: #000000; scrollbar-arrow-color: #000000 }input.text     { background-color: #000000; border-bottom: #999999 1px solid; border-left: #999999 1px solid; border-right: #999999 1px solid; border-top: #999999 1px solid; color: #BBBBBB; font-family: tahoma; font-size: 10pt}
+input.smbutton { background-color: #000000; border-bottom: #000000 0px solid; border-left: #000000 0px solid; border-right: #000000 0px solid; border-top: #000000 0px solid; color: #BBBBBB; font-family: tahoma; font-size: 9pt; font-weight: bold}
+-->
+</style>
+</head>
+<body bgcolor=#000000 text=#BBBBBB link=#DDDDDD vlink=#DDDDDD alink=>
+<font face=helvetica, sans-serif, verdana>
+<center>
+
+<table cellpadding=0 cellspacing=0 border=0>
+  <tr>
+    <td colspan=9><a href="../../../../index.html" ><img src="../../../../backimg/Title_Top01.jpg" width=714 height=49 border=0></a></td>
+  </tr>
+  <tr>
+    <td><img src="../../../../backimg/Title_Mid01.jpg" width=99 height=15 border=0></td>
+    <td><a  href="../../../../index.html"                     ><img src="../../../../backimg/Title_Mid02.jpg" width=59 height=15  border=0></a></td>
+    <td><a  href="../../../links.html"                    ><img src="../../../../backimg/Title_Mid03.jpg" width=54 height=15  border=0></a></td>
+    <td><a  href="../../../../archive/"           ><img src="../../../../backimg/Title_Mid04.jpg" width=79 height=15  border=0></a></td>
+    <td><a  href="../../../../downloads/download.html"               ><img src="../../../../backimg/Title_Mid05.jpg" width=108 height=15  border=0></a></td>
+    <td><a  href="../../../projects/projects.html"        ><img src="../../../../backimg/Title_Mid06.jpg" width=91 height=15  border=0></a></td>
+    <td><a  href="../../../images/gallery/gallery.html"   ><img src="../../../../backimg/Title_Mid07.jpg" width=80 height=15  border=0></a></td>
+    <td><a  href="../../lore.html"                ><img src="../../../../backimg/Title_Mid08a.jpg" width=97 height=15 border=0></a></td>
+    <td><img src="../../../../backimg/Title_Mid09.jpg" width=47 height=15 border=0></td>
+  </tr>
+  <tr>
+    <td><img src="../../../../backimg/Title_Lwr01.jpg" width=99 height=17 border=0></td>
+    <td colspan=8></td>
+  </tr>
+</table>
+<br>
+<!-- No header name specified --><br>
+
+<table width="720">
+  <tr>
+    <td align="center">
+
+<!-- Updated Feb 25, 2003 by AD -- removed forms -->
+
+<center>
+<table width="100%">
+  <tr>
+
+    <td align="left" valign="top">
+      Tutorials
+      <ul>
+        <li><a href="fi-matrixmath.html">Matrix Math</a></li>
+        <li><a href="fi-lisp.html">Lisp Tutorial</a></li>
+        <li><a href="fi-fire.html">Fire Tutorial</a></li>
+        
+      </ul>
+    </td>
+
+    
+    <td align="left" valign="top">
+      Articles
+      <ul>
+        <li><a href="../articles/fi-software-design.html">Software Design</a></li>
+        <li><a href="../articles/fi-reading-papers.html">Reading Technical Papers (NEW)</a></li>
+        <li><a href="../articles/fi-faq-cg.html">Cg and HLSL FAQ</a></li>
+      </ul>
+    </td>
+
+    <td align="left" valign="top">
+      Misc
+      <ul>
+        <li><a href="../../misc/words.html">Words</a></li>
+        <li><a href="../../misc/e-i-pi-1-proof.html">Proof: e ^ (i * pi) + 1 = 0</a></li>
+      </ul>
+    </td>
+
+  </tr>
+</table>
+</center>
+
+<p>
+<p>
+      <table cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+          <td>
+            <table cellpadding="0" cellspacing="0" border="0" align="center">
+              <tr>
+                <B><FONT size=4>Crash Course in Linear Algebra</FONT></B>&nbsp;<FONT size=-2>[Wednesday, November 20th,
+                2002 - Alex "Calvrak"]</FONT>
+
+              </tr>
+              <tr><td colspan="2"><img src="../../../images/HorzRule.jpg" width=698 height=3 border="0"></td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td>
+          <font face="helvetica, sans-serif, verdana"><br>
+
+<!-------------------------------------------------------------------------->
+
+A matrix can be thought of a shorthand representation for many equations.
+<br>For example the system:
+
+<p align="justify">
+
+1x + 4y = 8<br>
+2x + 2y = 4
+
+<p align="justify">
+
+can be represented in matrix form as:
+
+<pre>
+| 1 4 8 |
+| 2 2 4 |
+</pre>
+
+The matrix can be solved for x and y such that it has the form
+
+<pre>
+| 1 0 a | <==> 1x + 0y = a    ==> x == a, where a & b are the answers
+| 0 1 b | <==> 0x + 1y = b    ==> y == b
+</pre>
+
+So, solving this matrix would give us the intersection point of
+x==0 and y==2.
+
+<pre>
+The form | 1 0 0 ... a | ... is true for all matrices and is said to
+         | 0 1 0 ... b |     be in reduced row-echelon form.
+         | 0 0 1 ... c |
+         | . . . ... . |
+         | 0 0 0   1 n |
+
+The form | 1 0 0 ... 0 | ... is called an *identity* matrix,
+         | 0 1 0 ... 0 |     noted as I.
+         | 0 0 1 ... 0 |
+         | . . . ... . |
+         | 0 0 0     1 |
+</pre>
+
+<!-------------------------------------------------------------------------->
+
+<h2><u>Theory and Techniques</u></h2>
+
+Linear algebra is called so because it deals with linear equations
+(ax + by == c). An equation can't have an ax^2 + b = c or
+axy + bz =- c, for example. It must be in the form ax + by + ...== c
+
+<p align="justify">
+
+For example, the system of equations
+
+<pre>
+  x + 4y = 8
+ 2x + 2y = 4
+</pre>
+
+can be written in matrix form as:
+
+<pre>
+| 1   4    8 |
+| 2   2    4 |
+</pre>
+
+A matrix's size is described by row x columns.
+<br>The above is a 2 x 3 matrix (2 rows of 3 elements each).
+<br>We refer to each element by calling it Mij, where M is the matrix, i is the row number and j is the column number.
+
+<p align="justify">
+
+For example, in the sample matrix we'll call M, 8 is located at M13. It is commonly written this way, with the numbers interpreted as 1,3.
+
+<p align="justify">
+A matrix can be solved using 3 row operations:
+
+<ul>
+<li>A whole row can be multiplied by a constant</li>
+    <li>A multiple of one row can be added or subtracted from another row</li>
+    <li>The order of rows can be switched</li>
+<pre>
+  ie | 2 2 4 |  <=can be exchanged with=>   | 1 4 8 |
+     | 1 4 8 |  <=row below (or wherever)=> | 2 2 4 |
+</pre>
+</ul>
+
+So using the rules above, with interpretation of the results at the end:
+
+<pre>
+| 1  4   8 |
+| 2  2   4 | Row2 += -2*Row1
+
+| 1  4   8 |
+| 0 -6 -12 | Row2 = Row2 / -6
+
+| 1  4   8 | Row1 += -4*Row2
+| 0  1   2 |
+
+  x  y  ans
+| 1  0   0 | ==> x==0
+| 0  1   2 | ==> y==2
+</pre>
+
+This same method can be done for any size matrix.
+
+<!-------------------------------------------------------------------------->
+
+<h2><u>Combining Matrices</u></h2>
+
+Multiple matrices can be combined into one matrix. This is incredibly useful for simplifying and speeding-up calculations.
+
+<p align="justify">
+
+Ways of combining matrices:
+<ul>
+<li>Adding and subtracting them from each other</li>
+<li>Multiplying one by another</li>
+</ul>
+
+Note that you <i>CANNOT</i> divide one matrix by another (however, you <i>CAN</i> multiply by the inverse of a matrix to get the same result).
+
+<p align="justify">
+
+In order to add two matrices, the size of the matrices must be the same.
+
+<p align="justify">
+
+For example, let matrix P be 2x3, R be 2x3 and S be 3x4
+
+<p align="justify">
+
+P+R is possible because they have the same dimensions (2x3)
+<br>
+P+S is not possible because of different dimensions.
+
+<p align="justify">
+
+We can multiply two matrices provided that their dimensions are as such
+<pre>
+Matrix 1 = m x n        n x p = Matrix 2
+</pre>
+
+When combined, a new matrix of dimension m x p will be created.
+
+<p align="justify">
+
+For example, using the previous matrix examples, P*S is possible
+<br>(2x3 3x4), whereas P*R is not (2x3 2x3).
+
+<!-------------------------------------------------------------------------->
+
+<h2><u>How to multiply matrices</u></h2>
+
+Using the example given above, P*S, we multiply the matrices as shown below:
+<pre>
+        S:|    A        B        C        D     |
+          |    E        F        G        H     |
+          |    I        J        K        L     |
+
+P:|a b c || aA+bE+cI aB+bF+cJ aC+bG+cK aD+bH+cL |
+  |d e f || dA+eE+fI dB+eF+fJ dC+eG+fK dD+eH+fL |
+</pre>
+
+For a given row in the first matrix A and a given column in the second matrix B, multiply each component in A with B and add the results. It can also be written as a dot product of a row and column, for every row and column. This seems hard to read, I'm sure, but these are just the formulas used and they typically wouldn't be written out in the expanded form.
+
+<p align="justify">
+
+It is very important to keep in mind is that unlike algebra, matrix multiplication is not commutative. This means the order in which you multiply the matrices matters. In this case, A*B != B*A. This can be interpreted that the resulting vector A*B points in the opposite direction from B*A. It can be shown, however, that A*B == -B*A, which is useful for simplifying and equivalencies.
+
+<!-------------------------------------------------------------------------->
+
+<h2><u>Rotation</u></h2>
+
+We can take the rotation equations and place them in a matrix.
+<br>For example, the common 2D rotation equations,
+
+<pre>
+x=cos(theta), y=sin(theta)
+</pre>
+
+can be written as:
+
+<pre>
+R =| cos(t) 0      |
+   | 0      sin(t) |
+</pre>
+
+For 3D rotation about the z-axis, it can be written as:
+<pre>
+| cos  sin  0  |
+| sin  cos  0  |
+| 0    0    1  | <== the z coord is not affected (1*z == z)
+</pre>
+
+For 3D rotation about the y-axis:
+<pre>
+| cos  0   sin |
+| 0    1   0   |
+|-sin  0   cos |
+</pre>
+
+For 3D rotation about the x-axis:
+<pre>
+| 1    0    0  |
+| 0  cos  sin  |
+| 0 -sin  cos  |
+</pre>
+
+When doing 3d programming, a 4x4 matrix is typically used. One rotation matrix, around the y axis, looks something like:
+<pre>
+| cos  sin  0  0 |
+| sin  cos  0  0 |
+| 0    0    1  0 |
+| 0    0    0  1 | <== this is our interest
+</pre>
+
+The last row always puzzled me -- why is that fourth row there?
+<br>It turns out that the fourth row allows the object to be translated on the screen -- moved x units left or right, y units up or down, and z units in or out, or whatever way you've defined the coords to be.
+
+<!-------------------------------------------------------------------------->
+
+<h2><u>Translation</u></h2>
+
+The basis of a coordinate system is typically a 4x4 matrix. The first three rows and columns are used for the basis, and the 4th row and column is used for the translation amount. If a given vector is multiplied by the translation matrix below, the vector will be translated by <tx,ty,tz>
+<pre>
+| 1 0 0 tx |
+| 0 1 0 ty |
+| 0 0 1 tz |
+| 0 0 0 1  |
+</pre>
+
+where tx,ty,tz are the amounts to translate the vector.
+
+<p align="justify">
+
+We can combine different rotations and translation into one matrix that will do all the same transforms as the individual ones
+
+<p align="justify">
+
+Given matrices TY, RotX, RotY, RotZ, we can combine them into a matrix TranYRotXYZ that will contain all the information to do all the translations and rotations:
+<pre>
+TranYRotXYZ = TY * RotX * RotY * RotZ
+</pre>
+
+<!-------------------------------------------------------------------------->
+
+<h2><u>Inverses</u></h2>
+
+The inverse of a matrix is noted as A^-1. For example, in regular algebra, the inverse of x is 1/x, or x^-1. This is similar, but not the same, as the inverse of a matrix.
+
+<p align="justify">
+
+An inverse of a matrix could be defined as such that
+
+<p align="justify">
+
+A*A^-1 == I, where I is the identity matrix, provided A^-1 exists
+
+<p align="justify">
+
+(A^-1 might not necessarily exist, but determining this is a more advanced topic)
+
+<p align="justify">
+
+I've noticed that many people point out this fact and praise it, but then don't give a reason for why this is so useful. The reason is that it allows you to solve a matrix very quickly.
+
+<pre>
+In algebra:
+           Ax == b, solve for x
+(1/a) * a * x == b * (1/a)
+           1x == b/a
+    answer: x == b/a
+
+In linear algebra:
+           Ax == B, solve for x, where A,x,B are matrices
+   (A^-1)*A*x == (A^-1)*B
+        by the fact A*A^-1 == I
+          I*x == (A^-1)*B
+    answer: x == (A^-1)*B
+</pre>
+
+In matrix form, using the first example:
+
+<pre>
+  x y ans
+| 1 4 8 |
+| 2 2 4 |
+</pre>
+
+and converting it to the following form (because the X and Y are implied in the above matrix):
+
+<pre>
+| 1 4 | * |x| == |8|
+| 2 2 | * |y| == |4|
+</pre>
+
+we can calculate the inverse and solve for x and y quickly instead of reducing the matrix to an identity one. (I realize that this form looks very different from the first example, but I ask that you trust that they are equivalent).
+
+<!-------------------------------------------------------------------------->
+
+<h2><u>Final Comments</u></h2>
+
+This wraps up the crash course in linear algebra; I hope it made sense. I tried to include some of the important topics but it was beyond the scope of this tutorial to cover everything. Linear algebra can initially be a confusing topic, so don't worry if your understanding is still clouded. Another good reference is by Lithium of VLA -- 3drotate.doc. It can either be found on one of the countless game programming sites or in the <a href="https://web.archive.org/web/20000817232819/http://www.qzx.com:80/pc-gpe/" target=_blank">Game Programming Encyclopedia</a> -- pcgpe10.zip.
+<br>
+-Alex (Alex "Calvrak")
+
+<hr>
+
+<small>
+Author's note:
+<br>I originally wrote this tutorial on January 30, 1999 for FusionDev, the new name for the development division of Fusion Industries. FusionDev was folded back into Fusion Industries shortly after its creation.
+<br>-Alex
+</small>
+
+        </font>
+        </td>
+        </tr>
+
+      </table>
+
+<center>
+<img  src= "../../../images/HorzRule.jpg" width=698 height=3><br><br>
+[  <a href="../../../../index.html"                    >News</a>
+|| <a href="../../../links.html"                   >Links</a>
+|| <a href="../../../../archive/"          >Archives</a>
+|| <a href="../../../../downloads/download.html"              >Downloads</a>
+|| <a href="../../../projects/projects.html"       >Projects</a>
+|| <a href="../../../images/gallery/gallery.html"  >Gallery</a>
+|| <a href="../../lore.html"               >Lore, etc</a>
+]<br>
+</center>
+
+    </td>
+  </tr>
+</table>
+</body></html>

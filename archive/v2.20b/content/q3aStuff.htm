@@ -1,0 +1,3082 @@
+<html><head><title>FI.Console</title>
+
+<style type="text/css">
+<!--
+a:link, a:visited { text-decoration: none }
+a:hover { text-decoration: underline overline }
+#p1 { margin-left: 10pt; margin-right: 10pt }
+#p999 { align: center; }
+#s999 { font: 5px Verdana, sans-serif; }
+-->
+</style>
+
+</head>
+<body bgcolor="#000000" text="#aaaaaa" link="#727272" vlink="#626262" alink="#000000">
+<font face="helvetica, sans-serif, verdana">
+
+<center>
+  <img src="images/q3a-console.jpg" border="0">
+</center>
+
+<br>
+
+<center><font color="#FFFF00"><h3><b>GO READ THE NEWS ENTRY FROM 11/16/99 FOR INFO ON WHAT'S GOING ON WITH THE CONSOLE LISTING!!!</b></h3></font></center>
+
+<center><b>Last Updated: 7/26/99</b></center><br><br>
+
+<center><b>With the new realise of Q3Test there is a bunch of new stuff, I can't add it all this second.  However, I've put a link to a text file (better than html anyway) which has notes and things which I'll be using when I update so if you can't wait. Get it in raw format here:<br>
+<a href="../down/q3text.txt">Raw Information</a><br>
+<a href="../down/Quake3Reg.zip">Registry Patch</a>
+</b></center>
+
+<br><br>
+Important:<br>
+Not all of these have been tested so some may not work. I also don't know what everything here does.  So if you figure something else out fill it in and then send me a copy or just let me know what you found. There is info about changing how your name looks (color and text style) and getting a faster connection at the end of this file, check it out.
+
+<br><br>
+Feel free to send this document and/or the address around to others. However, if you're going to send the document (as opposed to a link) please do not edit out this header! Also, be sure to get any new info to me so I can keep this up to date. Have Fun!
+
+<br><br>
+<b>-Dominus</b>
+<br><br>
+Special Thanks: Tars_Tarkas<br>
+Thanks: WR^Liech, Masta Lee, [TLN]Gone, Calvrak, Combo, Mads, [SOD]Lightsaber, Vithar, KramitDfrog, [KiP]Tools, Dub*Terrorist, [UTG]LOKi, Christopher "Razor" Gordon, & id Software (for making yet another kickass game!)
+
+<hr>
+
+First off: <br>
+set, seta, and setu can be used to set values in config files, I don't know the diff. To use a config file other than q3config.cfg, rename 'demoq3' to 'baseq3'.  Also, I've put the usable values in front of each command, unless the value can be an arbitrary number then I put in it's default value (i'm still in the process of doing this).
+
+<a name = "return"><hr>
+
+<br><center><b>[ Command / Cvar Table ]</b></center>
+
+<ul>
+  <li><a href = #general>General Stuff</a></li>
+  <li><a href = #gensys>General System</a></li>
+  <li><a href = #action>Action Keys (+/-)</a></li>
+  <li><a href = #global>Global (g_*)</a></li>
+  <li><a href = #gencfg>General Config (cg_*)</a></li>
+  <li><a href = #mouse>Mouse (m_*)</a></li>
+  <li><a href = #input>Input (in_*)</a></li>
+  <li><a href = #sound>Sound (s_*)</a></li>
+  <li><a href = #renvid>Renderer (r_*)</a></li>
+    <ul>
+      <li><a href = #railgun>RailGun</a></li>
+      <li><a href = #exten>Extensions</a></li>
+      <li><a href = #opengl>OpenGL Specific</a></li>
+    </ul>
+  <li><a href = #client>Client (cl_*)</a></li>
+  <li><a href = #server>Server (sv_*)</a></li>
+    <ul>
+      <li><a href = #teamplay>Setting up teamplay</a></li>
+      <li><a href = #firewall>Firewalls & Proxies</a></li>
+      <li><a href = #lagmeter>Interpreting the lagometer</a></li>
+    </ul>
+  <li><a href = #filesys>File System (fs_*)</a></li>
+  <li><a href = #fextra>Fun Extras</a></li>
+    <ul>
+      <li><a href = #flips>Doing Flips</a></li>
+      <li><a href = #colorn>Colored Names</a></li>
+      <li><a href = #text>Text Styles</a></li>
+      <li><a href = #lights>Light Show</a></li>
+      <li><a href = #cheats>Cheats</a></li>
+    </ul>
+  <li><a href = #bots>Bots ? (d_*)</a></li>
+  <li><a href = #unknown>Misc. Unknowns</a></li>
+</ul>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<table width="100%">
+  <tr bgcolor="#626262">
+    <td align="left"><font color="#000000"><p id="p1"><span id="s1"><b>
+
+      General <a name = "general">
+
+    </b></span></p></font></td>
+  </tr>
+</table>
+<table width="100%" border="0" cellpadding="2">
+  <tr>
+    <td width = "200">
+      name "Player"
+    </td>
+    <td>
+      Used to change your handle/screenName/nick/etc, whatever you want to call it.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      model "visor/red"
+    </td>
+    <td>
+      like skin in q2, it changes your model and skin if you know the names of what you want.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      snd "visor"
+    </td>
+    <td>
+      Change the sounds used for the character? wierd.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      team "free"
+    </td>
+    <td>
+      "s" for spectator, "free" to join a DM game, or the color of the team to join
+    </td>
+  </tr>
+  <tr>
+    <td>
+      follow # OR <user>
+    </td>
+    <td>
+      follow player # OR <user> in spectator mode
+    </td>
+  </tr>
+  <tr>
+    <td>
+      follownext
+    </td>
+    <td>
+      follow the next player
+    </td>
+  </tr>
+  <tr>
+    <td>
+      followprev
+    </td>
+    <td>
+      follow the prev player
+    </td>
+  </tr>
+  <tr>
+    <td>
+      handicap "100"
+    </td>
+    <td>
+      Because some ppl spend way to much time playing.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      weapon #
+    </td>
+    <td>
+      switch weapon to number #, if avail.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      game "x"
+    </td>
+    <td>
+      Set current game to x
+    </td>
+  </tr>
+  <tr>
+    <td>
+      gamedate
+    </td>
+    <td>
+      prints the date of the game
+    </td>
+  </tr>
+  <tr>
+    <td>
+      gamename
+    </td>
+    <td>
+      prints the name of the game
+    </td>
+  </tr>
+  <tr>
+    <td>
+      messagemode
+    </td>
+    <td>
+      Puts they "say: " prompt to the screen, where you can type a message to other players.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      messagemode2
+    </td>
+    <td>
+      Same as above but uses the "say_team: " and messages only go to team members. (also see: <a href = #teamplay>TeamPlay</a>)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      kill
+    </td>
+    <td>
+      kill yourself, good if you're stuck and it's the only way out... takes away one frag per "kill"
+    </td>
+  </tr>
+  <tr>
+    <td>
+      crosshairsize "24"
+    </td>
+    <td>
+      Crosshair Size
+    </td>
+  </tr>
+  <tr>
+    <td>
+      crosshairhealth 0/1
+    </td>
+    <td>
+      Toggle: Change color of crosshair based on health.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      freelook 0/1
+    </td>
+    <td>
+      Toggle: Mouselook (using your mouse to look around
+    </td>
+  </tr>
+  <tr>
+    <td>
+      lookspring 0/1
+    </td>
+    <td>
+      Toggle: when freelook is turned off, "spring" back to center
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sensitivity "5"
+    </td>
+    <td>
+      Sets the sensitivity of the mouse
+    </td>
+  </tr>
+  <tr>
+    <td>
+      fov "90"
+    </td>
+    <td>
+      Sets the "Field of View/Vision"
+    </td>
+  </tr>
+  <tr>
+    <td>
+      zoomfov "22.5"
+    </td>
+    <td>
+      Sets the "fov" that "+zoom" zooms to (also see: <a href = #action>Action Keys</a>)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      viewsize "100"
+    </td>
+    <td>
+      Sets the size of the viewport
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sizedown
+    </td>
+    <td>
+       decrease viewport size
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sizeup
+    </td>
+    <td>
+      increase viewport size
+    </td>
+  </tr>
+  <tr>
+    <td>
+      viewpos
+    </td>
+    <td>
+      tells you about the view position of the camera (x y z) : x-axis-angle
+    </td>
+  </tr>
+  <tr>
+    <td>
+      version
+    </td>
+    <td>
+      Show Info on your version of Q3A
+    </td>
+  </tr>
+  <tr>
+    <td>
+      color 1/2/3/4/5/6/7
+    </td>
+    <td>
+      Rail Color Bule/Green/Cyan/Red/Magenta/Yellow/White (also see: customizing the <a href = #railgun>RailGun</a>)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cinematic
+    </td>
+    <td>
+      plays the q3a movie, it's not in the test (probably not the demo either, so it currently just drops up into the menus)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cm_playerCurveClip 0/1
+    </td>
+    <td>
+      Move through curved world geometry
+    </td>
+  </tr>
+  <tr>
+    <td>
+      nextskin/prevskin
+    </td>
+    <td>
+      prints "skin i" with ++i / --i done respectivly (we're assuming you know c ;) )
+    </td>
+  </tr>
+  <tr>
+    <td>
+      nextframe/prevframe
+    </td>
+    <td>
+      same as above with "frame i"
+    </td>
+  </tr>
+  <tr>
+    <td>
+      nextmap
+    </td>
+    <td>
+      sets the next map to goto next
+    </td>
+  </tr>
+  <tr>
+    <td>
+      testfog
+    </td>
+    <td>
+      ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      testmodel <model>
+    </td>
+    <td>
+      Didn't work, even when using model names straight from the "modellist"
+    </td>
+  </tr>
+  <tr>
+    <td>
+      testgun <model>
+    </td>
+    <td>
+      gun disappears if you don't specify a <model> (see above)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      testshader <shader>
+    </td>
+    <td>
+      turns all shaders into <shader> (also see: shaderlist & vid_restart in the <a href = #renvid>Renderer</a> section)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      vmtest
+    </td>
+    <td>
+      prints "C: test 1234", test virtual memory?
+    </td>
+  </tr>
+  <tr>
+    <td>
+      showdrop 0/1
+    </td>
+    <td>
+      Toggle: most likely shows the dropped snaps or packets, but since tested locally...
+    </td>
+  </tr>
+  <tr>
+    <td>
+      showpackets 0/1
+    </td>
+    <td>
+      Toggle: continous listing of packets sent/received to/from the server
+    </td>
+  </tr>
+  <tr>
+    <td>
+      showtrace 0/1
+    </td>
+    <td>
+      Toggle: listing of traces, light/sound tracing?
+    </td>
+  </tr>
+  <tr>
+    <td>
+      gun_x "0"<br>gun_y "0"<br>gun_z "0"
+    </td>
+    <td>
+      Sets the possition of gun your gun, on the x,y, or z axis (Unlike q2, these don't affect everyone else's view of where your weapon is. Also, it seems to use a shifted coardinate system ?)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      gun_frame "0"
+    </td>
+    <td>
+      positive values move this back negative values move it square into your face (Like above it only affects the first person view)
+    </td>
+  </tr>
+</table>
+
+<br>
+<center><b>[ <a href = #return>Return to Listing</a> ]</b></center>
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<table width="100%">
+  <tr bgcolor="#626262">
+    <td align="left"><font color="#000000"><p id="p1"><span id="s1"><b>
+
+      General System <a name = "gensys">
+
+    </b></span></p></font></td>
+  </tr>
+</table>
+
+<table width="100%" border="0" cellpadding="2">
+  <tr>
+    <td width = "200">
+      toggleconsole
+    </td>
+    <td>
+      Opens / Closes the console
+    </td>
+  </tr>
+  <tr>
+    <td>
+      crash
+    </td>
+    <td>
+      guess :) abnoramlly terminates Quake3:Arena (i.e. it crashes)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      where
+    </td>
+    <td>
+      gives your current (x, y, z) cords. good for bug reports.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      clear
+    </td>
+    <td>
+      Clears the console
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cvar_restart
+    </td>
+    <td>
+      Resets all cvars (variables) to their default values
+    </td>
+  </tr>
+  <tr>
+    <td>
+      freeze "x"
+    </td>
+    <td>
+      Stops the game (local if not the you're not the server) for x <i>seconds</i> (using x is optional)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      wait "x"
+    </td>
+    <td>
+      Stops the game (local if not the you're not the server) for x <i>game ticks</i> (using x is optional)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      error "x"
+    </td>
+    <td>
+      Quits the server and prints the message "Error: x"
+    </td>
+  </tr>
+  <tr>
+    <td>
+      echo "x"
+    </td>
+    <td>
+      echos the string "x" to the console
+    </td>
+  </tr>
+  <tr>
+    <td>
+      say "x"
+    </td>
+    <td>
+      Same as "messagemode" except used from the console or config files
+    </td>
+  </tr>
+  <tr>
+    <td>
+      userinfo
+    </td>
+    <td>
+      List the current user's settings
+    </td>
+  </tr>
+  <tr>
+    <td>
+      configstrings
+    </td>
+    <td>
+      lists the current arena's config string
+    </td>
+  </tr>
+  <tr>
+    <td>
+      condump "x"
+    </td>
+    <td>
+      Write the console text to file "x" (i've found this very useful :) )
+    </td>
+  </tr>
+  <tr>
+    <td>
+      logfile 0/1
+    </td>
+    <td>
+      Toggle: logs all console in/output to the file <basedir>/demoq3/qconsole.log
+    </td>
+  </tr>
+  <tr>
+    <td>
+      con_notifytime "3"
+    </td>
+    <td>
+      Sets how long messages appear on screen
+    </td>
+  </tr>
+  <tr>
+    <td>
+      scr_conspeed "3"
+    </td>
+    <td>
+      Sets how fast the console move up and down.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      conback "gfx/2d/conback.tga"
+    </td>
+    <td>
+      Sets the consoles background graphic
+    </td>
+  </tr>
+  <tr>
+    <td>
+      rcon
+    </td>
+    <td>
+      Send remote console command
+    </td>
+  </tr>
+  <tr>
+    <td>
+      rconAddress
+    </td>
+    <td>
+      Default address, any rcon commands are send to this Q3 Server
+    </td>
+  </tr>
+  <tr>
+    <td>
+      rcon_password
+    </td>
+    <td>
+      Password to use rcon on server (must be set the same on client and server to use rcon).
+    </td>
+  </tr>
+  <tr>
+    <td>
+      toggle <variable>
+    </td>
+    <td>
+      Toggles boolean variables 0/1
+    </td>
+  </tr>
+  <tr>
+    <td>
+      bind "key" "command"
+    </td>
+    <td>
+      Sets key to do a command
+    </td>
+  </tr>
+  <tr>
+    <td>
+      unbind "key"
+    </td>
+    <td>
+      Un-binds a "key"
+    </td>
+  </tr>
+  <tr>
+    <td>
+      bindlist
+    </td>
+    <td>
+      Prints a listing of all binds to the console.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      demo "demoname"
+    </td>
+    <td>
+      Plays the demo "demoname"
+    </td>
+  </tr>
+  <tr>
+    <td>
+      record "demoname"
+    </td>
+    <td>
+      Records the demo "demoname" (if "demoname" is not used, demo will be named demo####.dm3)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      stopdemo
+    </td>
+    <td>
+      Stop Recording a demo
+    </td>
+  </tr>
+  <tr>
+    <td>
+      music "musicfile"
+    </td>
+    <td>
+      plays "<musicfile", file type unknown (midi?)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      systeminfo
+    </td>
+    <td>
+      Prints info about the system
+    </td>
+  </tr>
+  <tr>
+    <td>
+      timegraph 0/1
+    </td>
+    <td>
+      Toggle: FPS graph
+    </td>
+  </tr>
+  <tr>
+    <td>
+      graphheight "32"
+    </td>
+    <td>
+      Sets the height of the "timegraph"
+    </td>
+  </tr>
+  <tr>
+    <td>
+      graphshift "0"
+    </td>
+    <td>
+      Sets the amount to shift "timegraph" values
+    </td>
+  </tr>
+  <tr>
+    <td>
+      win_noalttab 0/1
+    </td>
+    <td>
+      Toggle: ability to "alt-tab" to windows
+    </td>
+  </tr>
+</table>
+
+<br>
+<center><b>[ <a href = #return>Return to Listing</a> ]</b></center>
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<table width="100%">
+  <tr bgcolor="#626262">
+    <td align="left"><font color="#000000"><p id="p1"><span id="s1"><b>
+
+      '+' and '-'  -  Action Keys <a name = "action">
+
+    </b></span></p></font></td>
+  </tr>
+</table>
+
+<br>All of these have "-" conterparts (i.e. +mlook can be turned off with -mlook). If bound to a key, "+" is used on key-press and "-" on release
+<table width="100%" border="0" cellpadding="2">
+  <tr>
+    <td width = "200">
+      +mlook
+    </td>
+    <td>
+      Mouse Look
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +attack
+    </td>
+    <td>
+      Fire Weapon
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +speed
+    </td>
+    <td>
+      Run/Walk
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +moveright
+    </td>
+    <td>
+      Strafe Right
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +moveleft
+    </td>
+    <td>
+      Strafe Left
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +strafe
+    </td>
+    <td>
+      Strafe with movement keys, mouse, js, or whatever you use.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +lookdown
+    </td>
+    <td>
+      Look Down
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +lookup
+    </td>
+    <td>
+      Look Up
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +back
+    </td>
+    <td>
+      Move Backwards
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +forward
+    </td>
+    <td>
+      Move Forwards
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +right
+    </td>
+    <td>
+      Turn Right
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +left
+    </td>
+    <td>
+      Turn Left
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +movedown
+    </td>
+    <td>
+      Crouch / Swim down
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +moveup
+    </td>
+    <td>
+      Jump / Swim up
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +info
+    </td>
+    <td>
+      Show server information, looks like when you first join a server
+    </td>
+  </tr>
+  <tr>
+    <td colspan = "2">
+      <hr>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +button0
+    </td>
+    <td>
+      Fire Weapon
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +button1
+    </td>
+    <td>
+      Stops all movement but mouse look, wierd
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +button2
+    </td>
+    <td>
+      Use Item
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +button3
+    </td>
+    <td>
+      Taunt "I'm the man!" (use "cg_thirdperson 1" to see it)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +button4
+    </td>
+    <td>
+      "Fast Walking" move at running speed, but make no noise.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +button5
+    </td>
+    <td>
+      Unknown
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +button6
+    </td>
+    <td>
+      Unknown
+    </td>
+  </tr>
+</table>
+
+<center><b>[ <a href = #return>Return to Listing</a> ]</b></center>
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<table width="100%">
+  <tr bgcolor="#626262">
+    <td align="left"><font color="#000000"><p id="p1"><span id="s1"><b>
+
+      g_* - Global <a name = "global">
+
+    </b></span></p></font></td>
+  </tr>
+</table>
+<table width="100%" border="0" cellpadding="2">
+  <tr>
+    <td width = "200">
+      g_synchronousclients 0/1
+    </td>
+    <td>
+      Toggle: ? (Must be set on the server so that demos can be recorded)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      g_aimtest 0/1
+    </td>
+    <td>
+      Not sure why but... it gives you unlimited machinegun ammo in your next life.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      g_gravity "800"
+    </td>
+    <td>
+      Sets the worlds gravity, i.e. how heavy you are. The higher the number, the heavier you feel; this results in less high jumps, etc.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      g_inactivity "0"
+    </td>
+    <td>
+      Don't know for sure what it does. I think it has something to do with the 'idle time' of a player.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      g_knockback "1000"
+    </td>
+    <td>
+      The knockback from a weapon, higher number = greater knockback.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      g_quadfactor "3"
+    </td>
+    <td>
+      How much damage you do when you have the Quad Damage, multiplies your normal damage with the number given.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      g_speed "340"
+    </td>
+    <td>
+      How fast you move in Q3Test. The greater the number, the greater the velocity.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      g_motd "x"
+    </td>
+    <td>
+      Sets the "Message of the Day" to "x" (also see: "cl_motd" to display it, <a href = #client>Client</a>)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      g_forcerespawn "10"
+    </td>
+    <td>
+      Set the respawn time in seconds, 0 = don't forcerespawn
+    </td>
+  </tr>
+  <tr>
+    <td>
+      g_weaponrespawn "5"
+    </td>
+    <td>
+      Set the time before a picked up weapon will respawn again, 0 = continuous respawn
+    </td>
+  </tr>
+  <tr>
+    <td>
+      g_debugmove 0/1
+    </td>
+    <td>
+      ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      g_debugalloc 0/1
+    </td>
+    <td>
+      ???
+    </td>
+  </tr>
+
+</table>
+
+<br><br>
+<center><b>[ <a href = #return>Return to Listing</a> ]</b></center>
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<table width="100%">
+  <tr bgcolor="#626262">
+    <td align="left"><font color="#000000"><p id="p1"><span id="s1"><b>
+
+      cg_* - General Config <a name = "gencfg">
+
+    </b></span></p></font></td>
+  </tr>
+</table>
+<table width="100%" border="0" cellpadding="2">
+  <tr>
+    <td width = "200">
+      cg_autoswitch 0/1
+    </td>
+    <td>
+      Toggle: Auto-switch Weapons (on pick-up)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_gun 0/1
+    </td>
+    <td>
+      Toggle: Show your gun in First Person mode
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_drawCrosshairNames 0/1
+    </td>
+    <td>
+      Toggle: Show name of who you're pointing at
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_drawCrosshair 0/1
+    </td>
+    <td>
+      Toggle: Draw crosshairs
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_drawKiller 0/1
+    </td>
+    <td>
+      Toggle: Show name and pic of who killed you last, good for "talker killers".
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_drawAmmoWarning 0/1
+    </td>
+    <td>
+      Toggle: Show low ammo warning
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_drawTimer 0/1
+    </td>
+    <td>
+      Toggle: Show time remaining, if timelimit is set?
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_drawStatus 0/1
+    </td>
+    <td>
+      Toggle: Draw the HUD or not (health, ammo, armour, etc)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_drawFPS 0/1
+    </td>
+    <td>
+      Toggle: Show Frames Per Second read-out
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_gibs 0/1
+    </td>
+    <td>
+      Toggle: Gore? oh yes! :)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_marks 0/1
+    </td>
+    <td>
+      Toggle: Show Marks, i.e. bullet holes, etc. this applies to shadows if "cg_shadows 1"
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_simpleitems 0/1
+    </td>
+    <td>
+      Toggle: Use objects w/ less polygons (faster to render)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_noplayeranims 0/1
+    </td>
+    <td>
+      Toggle: Player animations, this looks *really* wierd
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_animspeed "1"
+    </td>
+    <td>
+      Sets animation speed, less than 1 does the same as "cg_noplayeranims 1", great than 1 doesn't seem to affect anything
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_showmiss 0/1
+    </td>
+    <td>
+      Toggle: shows you what q3a is predidcting the chance of you missing (hitting?) a target, it *most likely* has to do with q3a's client side lag prediction/recovery.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_lagometer 0/1
+    </td>
+    <td>
+      Toggle: Show Lag-O-Meter
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_debugevents 0/1
+    </td>
+    <td>
+      Toggle: Output debug info to the screen/console
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_demolook 0/1
+    </td>
+    <td>
+      Toggle: ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_extrapolate 1/0
+    </td>
+    <td>
+      Toggle: ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_testentities 0/1
+    </td>
+    <td>
+      Toggle: Probably a test / debuging area.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_temp 0/1
+    </td>
+    <td>
+      Toggle: Probably a test / debuging area.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_tracerlength "100"
+    </td>
+    <td>
+      Tracer ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_tracerchance "0.4"
+    </td>
+    <td>
+      Tracer ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_tracerwidth "1"
+    </td>
+    <td>
+      Tracer ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_errordecay "100"
+    </td>
+    <td>
+      ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_ignore "0"
+    </td>
+    <td>
+      Ignore what?
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_centertime "3"
+    </td>
+    <td>
+      ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_markoffset "1"
+    </td>
+    <td>
+      I thought it would move the marks (see cg_marks) further away from the walls... nope.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_wavefrequency1 "0.4"
+    </td>
+    <td>
+      Didn't see it change anything...
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_waveamplitude "1"
+    </td>
+    <td>
+      Same as above
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_stereoSeparation "0.4"
+    </td>
+    <td>
+      The amount of Stereo Seperation
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_timenudge
+    </td>
+    <td>
+      Adjusts the local timing which effectively adds local lag to try to make sure you interpolate instead of extrapolate. If you really want to play on a server that is dropping a ton of packets, a timenudge of 100 or so might make the game smoother. - johnc
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_railTrailTime "400"
+    </td>
+    <td>
+      Sets how long the railgun's trail last (also see: Customizing the <a href = #railgun>RailGun</a>)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_thirdperson 0/1
+    </td>
+    <td>
+      Toggle: Third person veiw (Tomb Raider/Drakan (mmm... Drakan...) style)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_thirdPersonRange "40"
+    </td>
+    <td>
+      Sets distance from the model to third-person
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_thirdPersonAngle "0"
+    </td>
+    <td>
+      Sets view angle in degrees in third-person (180 changes view to the front of the model)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_swingspeed .3
+    </td>
+    <td>
+      Sets players "sway" in thirdperson mode (player most move before the new value takes affect. For funny fx set "cg_thirdPersonAngle 180" and "cg_swingspeed -.3"
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_runroll "0.005"
+    </td>
+    <td>
+      Didn't make a diff
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_bobroll "0.002"
+    </td>
+    <td>
+      how much the screen "bobs" as you move
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_footsteps 0/1
+    </td>
+    <td>
+      Toggle: Footsteps sounds.  Yes, they can still hear if thier's is set to 1.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_debugposition
+    </td>
+    <td>
+      ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_debuganim
+    </td>
+    <td>
+      ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cg_shadows 0/1/2/3
+    </td>
+    <td>
+      0 = None<br>
+      1 = Basic "Discs"<br>
+      2 = Stencil Buffered (all but transparent objects, dynamic semi-transparent shadows)<br>
+      3 = Stencil Buffered (players only, dynamic black shadows)<br>
+    </td>
+  </tr>
+</table>
+
+<br><br>
+<center><b>[ <a href = #return>Return to Listing</a> ]</b></center>
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<table width="100%">
+  <tr bgcolor="#626262">
+    <td align="left"><font color="#000000"><p id="p1"><span id="s1"><b>
+
+      m_* - Mouse (I think) <a name = "mouse">
+
+    </b></span></p></font></td>
+  </tr>
+</table>
+<table width="100%" border="0" cellpadding="2">
+  <tr>
+    <td width = "200">
+      m_side "0.8"
+    </td>
+    <td>
+      mouse turning speed?
+    </td>
+  </tr>
+  <tr>
+    <td>
+      m_forward "1"
+    </td>
+    <td>
+      forward speed?
+    </td>
+  </tr>
+  <tr>
+    <td>
+      m_yaw "0.022"
+    </td>
+    <td>
+      controls x-axis speed
+    </td>
+  </tr>
+  <tr>
+    <td>
+      m_pitch "0.022"
+    </td>
+    <td>
+      controls y-axis speed
+    </td>
+  </tr>
+</table>
+
+<br><br>
+<center><b>[ <a href = #return>Return to Listing</a> ]</b></center>
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<table width="100%">
+  <tr bgcolor="#626262">
+    <td align="left"><font color="#000000"><p id="p1"><span id="s1"><b>
+
+      in_* - Input Devices <a name = "input">
+
+    </b></span></p></font></td>
+  </tr>
+</table>
+Apparently these don't work under linux.<br>
+<table width="100%" border="0" cellpadding="2">
+  <tr>
+    <td width = "200">
+      in_restart
+    </td>
+    <td>
+      Reintailize input config.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      in_joystick 0/1
+    </td>
+    <td>
+      Toggle: Use Joystick
+    </td>
+  </tr>
+  <tr>
+    <td>
+      in_mouse 0/1
+    </td>
+    <td>
+      Toggle: Use mouse
+    </td>
+  </tr>
+  <tr>
+    <td>
+      in_midi 0/1
+    </td>
+    <td>
+      Toggle?: Use controler in midi port.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      in_mididevice "1"
+    </td>
+    <td>
+      Sets which midi device to use?
+    </td>
+  </tr>
+  <tr>
+    <td>
+      in_midichannel "1"
+    </td>
+    <td>
+      Sets which channel the midi device is on
+    </td>
+  </tr>
+  <tr>
+    <td>
+      in_midiport "1"
+    </td>
+    <td>
+      Seta which port the midi device is on
+    </td>
+  </tr>
+</table>
+
+<br><br>
+<center><b>[ <a href = #return>Return to Listing</a> ]</b></center>
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<table width="100%">
+  <tr bgcolor="#626262">
+    <td align="left"><font color="#000000"><p id="p1"><span id="s1"><b>
+
+      s_*/snd - Sound <a name = "sound">
+
+    </b></span></p></font></td>
+  </tr>
+</table>
+<table width="100%" border="0" cellpadding="2">
+  <tr>
+    <td width = "200">
+      soundinfo
+    </td>
+    <td>
+      Dumps info about the sound system
+    </td>
+  </tr>
+  <tr>
+    <td>
+      soundlist
+    </td>
+    <td>
+      lists all currently loaded sounds
+    </td>
+  </tr>
+  <tr>
+    <td>
+      stopsound
+    </td>
+    <td>
+      stops some ambient sound, which restarts when you move
+    </td>
+  </tr>
+  <tr>
+    <td>
+      snd_restart
+    </td>
+    <td>
+      re-intailize sound system
+    </td>
+  </tr>
+  <tr>
+    <td>
+      s_initsound 1/0
+    </td>
+    <td>
+      Toggle: load sound system
+    </td>
+  </tr>
+  <tr>
+    <td>
+      s_testsound 0/1
+    </td>
+    <td>
+      Toggle: play a test sound
+    </td>
+  </tr>
+  <tr>
+    <td>
+      s_show 0/1
+    </td>
+    <td>
+      Toggle: Print out of sounds, when they are played
+    </td>
+  </tr>
+  <tr>
+    <td>
+      s_khz "22"
+    </td>
+    <td>
+      Sets the sound quality
+    </td>
+  </tr>
+  <tr>
+    <td>
+      s_loadas8bit "0"
+    </td>
+    <td>
+      Sets the sounds to be loaded as 8 bit sounds
+    </td>
+  </tr>
+  <tr>
+    <td>
+      s_mixprestep "0.05"
+    </td>
+    <td>
+      something to do with the sound mixing, i think
+    </td>
+  </tr>
+  <tr>
+    <td>
+      s_mixahead "0.2"
+    </td>
+    <td>
+      Pre-Mix Sounds?
+    </td>
+  </tr>
+  <tr>
+    <td>
+      s_musicvolume "1"
+    </td>
+    <td>
+      Sets the music volume
+    </td>
+  </tr>
+  <tr>
+    <td>
+      s_volume "0.7"
+    </td>
+    <td>
+      Sets the sound effects volume
+    </td>
+  </tr>
+  <tr>
+    <td>
+      s_primary "0"
+    </td>
+    <td>
+      ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      snddevice "/dev/dsp"
+    </td>
+    <td>
+      (Linux Specific) device should sound go through (dsp is Default Sound Port, to your sound card)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sndchannels "2"
+    </td>
+    <td>
+      (Linux Specific) Channels uses. (Linux can't give Q3 this information.)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sndspeed "0"
+    </td>
+    <td>
+      (Linux Specific) Think it has to do with intervals?
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sndbits "16"
+    </td>
+    <td>
+      (Linux Specific) Type of card, 8-16-32 bits.
+    </td>
+  </tr>
+</table>
+
+<br><br>
+<center><b>[ <a href = #return>Return to Listing</a> ]</b></center>
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<table width="100%">
+  <tr bgcolor="#626262">
+    <td align="left"><font color="#000000"><p id="p1"><span id="s1"><b>
+
+      r_*/vid - Renderer/Video <a name = "renvid">
+
+    </b></span></p></font></td>
+  </tr>
+</table>
+
+<table width="100%" border="0" cellpadding="2">
+  <tr>
+    <td width = "200">
+      gfxinfo
+    </td>
+    <td>
+      Dumps info about the system to the console
+    </td>
+  </tr>
+  <tr>
+    <td>
+      modelist
+    </td>
+    <td>
+      lists off the diff resolutions you can run at
+    </td>
+  </tr>
+  <tr>
+    <td>
+      imagelist
+    </td>
+    <td>
+      list information about currently loaded textures
+    </td>
+  </tr>
+  <tr>
+    <td>
+      shaderlist
+    </td>
+    <td>
+      list information about currently loaded shaders
+    </td>
+  </tr>
+  <tr>
+    <td>
+      modellist <a name = "modelist">
+    </td>
+    <td>
+      list information about currently loaded models
+    </td>
+  </tr>
+  <tr>
+    <td>
+      skinlist
+    </td>
+    <td>
+      gives you a list of skins loaded
+    </td>
+  </tr>
+  <tr>
+    <td>
+      vid_restart<a name = "vid_restart">
+    </td>
+    <td>
+      re-intailize video
+    </td>
+  </tr>
+  <tr>
+    <td>
+      vid_ypos "30"
+    </td>
+    <td>
+      y possition of window when not fullscreen
+    </td>
+  </tr>
+  <tr>
+    <td>
+      vid_xpos "30"
+    </td>
+    <td>
+      x possition of window when not fullscreen
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_mode "3"
+    </td>
+    <td>
+      Rendering Mode, be careful there doesn't seem to be any protection for unsuported resolutions yet (see: <a href = "#modelist">modelist</a>)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_ignoreGLErrors 0/1
+    </td>
+    <td>
+      Toggle: Ingnore OpenGL errors that occur
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_ignorehwgamma 0/1
+    </td>
+    <td>
+      Toggle: (Same as r_nohwgamma?)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_lastValidRenderer
+    </td>
+    <td>
+      Name of the last valid chipset used for rendering
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_allowExtentions 0/1
+    </td>
+    <td>
+      Toggle: Use all of the pen gl extentions your card is capable of...
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_glDriver "opengl32"
+    </td>
+    <td>
+      Used "x" OpenGL Driver
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_colorbits "0"
+    </td>
+    <td>
+      Colors buffer size
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_depthbits "0"
+    </td>
+    <td>
+      Depth of view buffer size
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_stencilbits "8"
+    </td>
+    <td>
+      Stencil buffer size
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_texturebits "0"
+    </td>
+    <td>
+      Texture buffer size
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_preloadTextures 0/1
+    </td>
+    <td>
+      Toggle: Preload textures
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_detailtextures 0/1
+    </td>
+    <td>
+      Toggle: Use detailed textures
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_roundImagesDown 0/1
+    </td>
+    <td>
+      Toggle: (Instead of rounding up? =) )
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_fastsky 0/1
+    </td>
+    <td>
+      Toggle: Use Quick 'n Dirty Skies
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_drawSun 0/1
+    </td>
+    <td>
+      Draws the sun in the sky, it's a nice touch since there is now an acctual "sun light source"
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_dynamiclight 0/1
+    </td>
+    <td>
+      Toggle: Use dynamic lighting
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_customaspect 0/1
+    </td>
+    <td>
+      Toggle: Use a custom designed aspect ratio (See below)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_customheight "480"
+    </td>
+    <td>
+      Custom defined height
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_customwidth "856"
+    </td>
+    <td>
+      Custom defined width
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_nocurves 0/1
+    </td>
+    <td>
+      Don't use curved geometry (disabled because of cheating possibility)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_drawworld 0/1
+    </td>
+    <td>
+      Toggle: Draw world geometery
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_drawentities 0/1
+    </td>
+    <td>
+      Toggle: Draw entity gemetry
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_facePlaneCull "1"
+    </td>
+    <td>
+      Cull Triangle Faces (for planes? not sure what's diff from reg. culling)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_lodbias "0"
+    </td>
+    <td>
+      Sets: the Level Of Detail bias "0 - 2"
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_lockpvs "0"
+    </td>
+    <td>
+      pvs?
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_lightmap 0/1
+    </td>
+    <td>
+      Toggle: only draw the light map, using the "default" white texture. Objects retain thier textures.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_vertexLight 0/1
+    </td>
+    <td>
+      Toggle: Vertex Lighting (vs. Shadow Mapping)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_finish 0/1
+    </td>
+    <td>
+      Toggle: ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_flares 0/1
+    </td>
+    <td>
+      Toggle: Render Flares
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_flarefade "7"
+    </td>
+    <td>
+      Sets: how quickly light flares fade out of view when going behind things, walls, floors, etc. (I find 8 is better than 7 -default- )
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_fullscreen 0/1
+    </td>
+    <td>
+      Full Screen (vs. Windowed) (See: <a href = "#vid_restart">vid_restart</a>)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_gamma "1.000"
+    </td>
+    <td>
+      Sets: Amount of gamma correction
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_nohwgamma 0/1
+    </td>
+    <td>
+      Toggle: (No Hardware Gamma Correction?)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_lightningSegmentLength "32"
+    </td>
+    <td>
+      Probably how long to make the lightning from the lightning gun (see: <a href = "#give">give all</a>)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_overBrightBits "1"
+    </td>
+    <td>
+      ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_showtris 0/1
+    </td>
+    <td>
+      Toggle: show triangles, pretty cool looking...
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_shownormals 0/1
+    </td>
+    <td>
+      Toggle: draw everything's normals, FYI: *really* basicly these are used to calculate lighting.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_noportals 0/1
+    </td>
+    <td>
+      Toggle: see through portals into next room , HOM (haven't heard that in a while ;) ) effect instead.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_portalonly 0/1
+    </td>
+    <td>
+      Toggle: turn off stencil buffering for portals, this alows you to see the entire portal before it's clipped, i.e. more of the room, to get a better feel for who's in there before you jump in.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_speeds 0/1
+    </td>
+    <td>
+      Toggle: show rendering info, i.e. how many triangles are drawn
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_stereo 0/1
+    </td>
+    <td>
+      Toggle: stereo split (for 3D glasses)?
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_subdivisions "4"
+    </td>
+    <td>
+      Sets: subdivisions in a curved surface, the lower the number the more accurately a curve will be represented, except for 0 which is about the same as useing 100
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_simpleMipMaps "1"
+    </td>
+    <td>
+      Toggle: Use simple mip-maps
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_lockview 0/1
+    </td>
+    <td>
+      Toggle: Lock your viewport, everything is still happening, you can move around, fire, die, etc. but you wont see it happening.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_znear "4"
+    </td>
+    <td>
+      ???
+    </td>
+  </tr>
+</table>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<br> <a name = "railgun">
+<br><b>Railgun (Also see: cg_railTrailTime & color)</b><br><hr>
+
+<table width="100%" border="0" cellpadding="2">
+  <tr>
+    <td width = "200">
+      r_railCoreWidth "16"
+    </td>
+    <td>
+      Sets: Size of the rail trail's core
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_railSegmentLength "64"
+    </td>
+    <td>
+      Sets: distance between rail "sun bursts"
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_railWidth "128"
+    </td>
+    <td>
+      Sets: Width of the rail trail
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_railRotation "30"
+    </td>
+    <td>
+      Sets: (Didn't work, but it sounds cool.)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_railRotationSpeed "0"
+    </td>
+    <td>
+      Sets: (Same as above)
+    </td>
+  </tr>
+</table>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<br> <a name = "exten">
+<br><b>Extensions</b><br><hr>
+
+<table width="100%" border="0" cellpadding="2">
+  <tr>
+    <td width = "200">
+      r_ext_texture_env_add "1"
+    </td>
+    <td>
+
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_ext_compiled_vertex_array "1"
+    </td>
+    <td>
+
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_ext_multitexture "1"
+    </td>
+    <td>
+
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_ext_gamma_control "1"
+    </td>
+    <td>
+
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_ext_texenv_add "1"
+    </td>
+    <td>
+
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_ext_swapinterval "1"
+    </td>
+    <td>
+
+    </td>
+  </tr>
+  <tr>
+    <td>
+      r_ext_compress_textures "1"
+    </td>
+    <td>
+
+    </td>
+  </tr>
+</table>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<br> <a name = "opengl">
+<br><b>OpenGL Sepcific</b> - Apparently these don't work under linux<br><hr>
+
+<table width="100%" border="0" cellpadding="2">
+  <tr>
+    <td width = "200">
+      gl_pixelformat
+    </td>
+    <td>
+      current bit-depth for: color, depth, & stencil buffers
+    </td>
+  </tr>
+  <tr>
+    <td>
+      gl_texturemode
+    </td>
+    <td>
+    </td>
+  </tr> <tr>
+    <td>
+      gl_ext_clip_volume "1"
+    </td>
+    <td>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      gl_ext_pointparameters "1"
+    </td>
+    <td>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      gl_ext_compiled_vertex_array "1"
+    </td>
+    <td>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      gl_ext_multitexture "0"
+    </td>
+    <td>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      gl_ext_palettedtexture "1"
+    </td>
+    <td>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      gl_ext_gamma "1"
+    </td>
+    <td>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      gl_ext_swapinterval "1"
+    </td>
+    <td>
+    </td>
+  </tr> <tr>
+    <td>
+      gl_ext_s3tc "1"
+    </td>
+    <td>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      gl_ignore_errors "1"
+    </td>
+    <td>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      gl_driver "opengl32"
+    </td>
+    <td>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      gl_finish "1"
+    </td>
+    <td>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      gl_swapinterval "1"
+    </td>
+    <td>
+    </td>
+  </tr>
+</table>
+
+<br><br>
+<center><b>[ <a href = #return>Return to Listing</a> ]</b></center>
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<table width="100%">
+  <tr bgcolor="#626262">
+    <td align="left"><font color="#000000"><p id="p1"><span id="s1"><b>
+
+      cl_* - Client <a name = "client">
+
+    </b></span></p></font></td>
+  </tr>
+</table>
+
+<table width="100%" border="0" cellpadding="2">
+  <tr>
+    <td width = "200">
+      serverinfo
+    </td>
+    <td>
+      Output: general information about the server you're connected to.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_run 0/1
+    </td>
+    <td>
+      Toggle: Allways run
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_debugMove 0/1
+    </td>
+    <td>
+      Toggle: (???)
+    </td>
+  </tr> <tr>
+    <td>
+      cl_mouseAccel "0"
+    </td>
+    <td>
+      Sets: mouse acceleration (EVIL! ...ok, I just don't like it)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_showmouserate 0/1
+    </td>
+    <td>
+      Toggle: show the mouse rate of movement
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_anglespeedkey "1.5"
+    </td>
+    <td>
+      Sets: (I think it's the speed of keyboard look, but I didn't try it)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_pitchspeed "140"
+    </td>
+    <td>
+      Sets: (your pitch delta?)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_yawspeed
+    </td>
+    <td>
+      Sets: (your yaw delta?)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_avidemo 0/1
+    </td>
+    <td>
+      Toggle: Take a screenshot for every frame, which can then be made into an avi/mov/etc
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_showTimeDelta 0/1
+    </td>
+    <td>
+      Toggle: (show time between game ticks?)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_timeout "125"
+    </td>
+    <td>
+      Seconds to wait before you are removed from the server when you lag out.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_shownet 0/1
+    </td>
+    <td>
+      Toggle: (outputs ping/packet size?)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_motd 0/1
+    </td>
+    <td>
+      Toggle: Display "Message of the Day"
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_noprint 0/1
+    </td>
+    <td>
+      Toggle: Don't print messages to your screen and console
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_shutdown
+    </td>
+    <td>
+      ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_nodelta 0/1
+    </td>
+    <td>
+      Toggle: Don't update your ping, i.e. if you ping between 210 and 230, your ping shows as 215 and will not change.  If enabled before you join a game your ping will show as 0.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_packetdup "2"
+    </td>
+    <td>
+      Toggle: (Something about packet duplicates?)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_maxpackets "30"
+    </td>
+    <td>
+      Will restrict the maximum number of outgoing packets to prevent client to server rate problems. This does not limit the client framerate. This defaults to 20, which might actually be a bit low. You might try experimenting with raising this to 40. - johnc
+    </td>
+  </tr>
+  <tr>
+    <td>
+      cl_maxfps
+    </td>
+    <td>
+      Sets: Max number of FPS to render (John C. claims it's in there but it didn't work for me)
+    </td>
+  </tr>
+  <tr>
+    <td>
+
+    </td>
+    <td>
+
+    </td>
+  </tr>
+</table>
+<br><br>
+<center><b>[ <a href = #return>Return to Listing</a> ]</b></center>
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<table width="100%">
+  <tr bgcolor="#626262">
+    <td align="left"><font color="#000000"><p id="p1"><span id="s1"><b>
+
+      sv_* - Server <a name = "server">
+
+    </b></span></p></font></td>
+  </tr>
+</table>
+<table width="100%" border="0" cellpadding="2">
+  <tr>
+    <td width = "200">
+      dedicated 0/1
+    </td>
+    <td>
+      Toggle: make the local server dedicated
+    </td>
+  </tr>
+  <tr>
+    <td>
+      timelimit "0"
+    </td>
+    <td>
+      Sets: Time limit, 0 = no time limit
+    </td>
+  </tr>
+  <tr>
+    <td>
+      fraglimit "20"
+    </td>
+    <td>
+      Sets: Frag limit, 0 = no frag limit
+    </td>
+  </tr>
+  <tr>
+    <td>
+      heartbeat
+    </td>
+    <td>
+      Lists the Quake 3 server that you are running with ID's master game server (send out the number of players, etc)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      scanservers
+    </td>
+    <td>
+      scans for servers on your LAN
+    </td>
+  </tr>
+  <tr>
+    <td>
+      password "x"
+    </td>
+    <td>
+      Sets: password to x
+    </td>
+  </tr>
+  <tr>
+    <td>
+      connect "x"
+    </td>
+    <td>
+      x = IP address you want to connect to
+    </td>
+  </tr>
+  <tr>
+    <td>
+      disconnect
+    </td>
+    <td>
+      disconnets you from server (local games included)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      restart
+    </td>
+    <td>
+      Sets: frags to 0 and drops you in the level at a different starting point, without reconnecting.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      dmflags 0/1/.../4/...
+    </td>
+    <td>
+      Anyone with a server want to play with these and let me know?
+    </td>
+  </tr>
+  <tr>
+    <td>
+      download "x"
+    </td>
+    <td>
+      download "x" from the server
+    </td>
+  </tr>
+  <tr>
+    <td>
+      map "x"
+    </td>
+    <td>
+      Change to the map called x
+    </td>
+  </tr>
+  <tr>
+    <td>
+      arena x
+    </td>
+    <td>
+      Opens a predefined arena (see: baseq3/scripts/arenas.txt), with certain bots and settings)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      kick "x"
+    </td>
+    <td>
+      kicks the user with id/name "x" from the server
+    </td>
+  </tr>
+  <tr>
+    <td>
+      dumpuser <userid>
+    </td>
+    <td>
+      prints info about the user with id/name "x" use status to find out about that or just use the player name instead. Similar to userinfo, only this is from the server side
+    </td>
+  </tr>
+  <tr>
+    <td>
+      status
+    </td>
+    <td>
+      prints info about all connected players
+    </td>
+  </tr>
+  <tr>
+    <td>
+      host_speeds 0/1
+    </td>
+    <td>
+      Toggle: print information about the server, envirnment, clients, etc.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      rate "25000"
+    </td>
+    <td>
+      2500 for 28.8, 3000 for 33, and 3500 for 56k... Connecting at 50000 bps, should try a rate of 5000, etc.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      snaps "20"
+    </td>
+    <td>
+      Ask for a different number of snapshots, but there isn't a lot of benefit to that. Dedicated servers run at 40hz, so stick to divisors of that: 40, 20 (default), 10. A snaps of 40 will usually just cause you to hit your rate limit a lot faster. It may be usefull for tuning rate, if nothing else. - johnc
+    </td>
+  </tr>
+  <tr>
+    <td>
+      nohealth 0/1
+    </td>
+    <td>
+      Toggle: No health objects in the next game
+    </td>
+  </tr>
+  <tr>
+    <td>
+      serverrecord
+    </td>
+    <td>
+      (win32) did manage to save a dm3 to disk, but with no info in it and then crashed the server (not the computer)<br>
+      (linux) crashed the computer.<br>
+      (mac) unknown, if it follow the current trend though... it can't be good ;)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      serverstop
+    </td>
+    <td>
+      stops the server recording a serverdemo, and restarts all players
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sv_maxclients "8"
+    </td>
+    <td>
+      Sets: The max number of clients
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sv_hostname "noname"
+    </td>
+    <td>
+      Sets: The host name
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sv_killserver 0/1
+    </td>
+    <td>
+      Toggle: Not much of a toggle really, when set to 1 the server kills itself and this is reset to 0.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sv_mapChecksum
+    </td>
+    <td>
+      ??? (empty, readonly variable...)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sv_allowdownload 1
+    </td>
+    <td>
+      Allow clients to DL new maps, slins, etc...
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sv_fps "2"
+    </td>
+    <td>
+      ??? (Server Framerate 1000 killed the server. "1" made the client extrapolate a lot.)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sv_nopredict 0/1
+    </td>
+    <td>
+      Toggle: No server side prediction?
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sv_pad 0/1
+    </td>
+    <td>
+      ???
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sv_reconnectlimit "3"
+    </td>
+    <td>
+      Sets: (times a client may reconnect?)
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sv_serverid 0
+    </td>
+    <td>
+      server id that you're connected to (including local), 0 if you've never played before.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sv_timeout 120
+    </td>
+    <td>
+      server side version of cl_timeout
+    </td>
+  </tr>
+  <tr>
+    <td>
+      sv_zombietime "2"
+    </td>
+    <td>
+      ???
+    </td>
+  </tr>
+</table>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<br><b>Set these to setup a teams match</b><br><hr><a name = "teamplay">
+teamflags "3"
+<br>dmflags "1"
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<a name = "firewall">
+<br><b>Firewalls & Proxies</b> (from John Cash's .plan)<br><hr>
+Q3ATEST has support for SOCKS5 (RFC-1928 will soon have RFC-1929). Well, at least the wintel version does...  There are three cvars that control it. They are only settable from the at init time (from the command line).
+<br>
+
+<table width="100%" border="0" cellpadding="2">
+  <tr>
+    <td width = "200">
+      +set net_socksEnabled 1
+    </td>
+    <td>
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +set net_socksServer
+    </td>
+    <td>
+      Address (name or IP number) of the SOCKS server (firewall machine), NOT a Q3ATEST server.
+    </td>
+  </tr>
+  <tr>
+    <td>
+      +set net_socksPort "1080"
+    </td>
+    <td>
+      You should not need to change this.
+    </td>
+  </tr>
+</table>
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+
+<b>Interpreting the lagometer</b> (From John Carmack's .plan)<hr><a name = "lagmeter">
+Interpreting the lagometer (the graph in the lower right corner):
+<br>
+<br>The upper graph (blue/yellow) slides one pixel for every rendered frame. Blue lines below the baseline mean that the frame is interpolating between two valid snapshots. Yellow lines above the baseline mean the frame is extrapolating beyond the latest valid time. The length of the line is proportional to the time.
+<br>
+<br>The lower graph (green/yellow/red) slides one pixel for every received snapshot. By default, snapshots come 20 times a second, so if you are running >20 fps, the top graph will move faster, and vice versa. A red bar means the snapshot was dropped by the network. Green and yellow bars are properly received snapshots, with the height of the bar proportional to the ping. A yellow bar indicates that the previous snapshot was intentionally
+supressed to stay under the rate limit.
+<br>
+<br>The upper graph indicates the consistancy of your connection. Ideally, you should always have blue bars of only a pixel or two in height. If you are commonly getting big triangles of yellow on the graph, your connection is inconsistant.
+<br>
+<br>In a heavy firefight, it is normal for modem players to see yellow bars in the bottom graph, which should return to green when the action quiets down. If you are getting several red bars visible, you may want to look for a server that drops less packets.
+
+<br><br>
+<center><b>[ <a href = #return>Return to Listing</a> ]</b></center>
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<table width="100%">
+  <tr bgcolor="#626262">
+    <td align="left"><font color="#000000"><p id="p1"><span id="s1"><b>
+
+      fs_* - File System <a name = "filesys">
+
+    </b></span></p></font></td>
+  </tr>
+</table>
+
+<br>fs_cdpath                        // path to the cd (empty, since there is no cd yet... i sense an easy copy protection hack ;) ), write-protected
+<br>fs_basepath                      // the root of your quake installation, write-protected
+<br>fs_debug 0/1                     // ???
+<br>fs_game                          // ??? write-protected
+<br>fs_restrict 1                    // ??? write-protected
+<br>fs_copyfiles 0                   // ??? write-protected
+
+<br><br>
+<center><b>[ <a href = #return>Return to Listing</a> ]</b></center>
+<br>
+
+
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<table width="100%">
+  <tr bgcolor="#626262">
+    <td align="left"><font color="#000000"><p id="p1"><span id="s1"><b>
+
+      Fun Extras <a name = "fextra">
+
+    </b></span></p></font></td>
+  </tr>
+</table>
+
+<a name = "flips">
+<br><b>Flips</b><br><hr>
+Doing Flips, do can do them *any* time you're in the air. just hit your backup key... however remeber that you can control your movement in the air and this action will decelerate your forward momentum (but it looks cool if make cg_thirdPerson = 1 ;) ).
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<a name = "colorn">
+<br><b>Colored Names</b><br><hr>
+Quake3 has embedded support for color codes, you can pu these in you're q3config.cfg, autoexec.cfg, or where ever you want then execute it (from the console type "exec filename.cfg")
+<br>
+<br>Code/Color
+<br> 0  black
+<br> 1  red
+<br> 2  green
+<br> 3  yellow
+<br> 4  blue
+<br> 5  cyan
+<br> 6  magenta
+<br> 7  white
+<br>
+<br>For example: My name with a yellow "D" and the rest red would be "3D1ominus7". The 7 is at the end so the rest of the line wont be red too, try it with and with out if you don't get what i mean.
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<a name = "text">
+<br><b>Different Text Styles</b><br><hr>
+<br>Diff Alphabets in Q3A...
+<br>
+<br>"&#193;&#194;&#195;&#196;&#197;&#198;&#199;&#200;&#201;&#202;&#203;&#204;&#205;&#206;&#207;&#208;&#209;&#210;&#211;&#212;&#213;&#214;&#215;&#216;&#217;&#218;" // Block Style Alphabet
+<br>"&#225;&#226;&#227;&#228;&#229;&#230;&#231;&#232;&#233;&#234;&#235;&#236;&#237;&#238;&#239;&#240;&#241;&#242;&#243;&#244;&#245;&#246;&#247;&#248;&#249;&#250;" // Militry Style Alphabet
+<br>"ABCDEFGHIJKLMNOPQRSTUVWXYZ" // If this doesn't does line up use DOS edit.
+<br>
+<br>// For example: "4[TLN]7&#228;&#239;&#237;&#233;&#238;&#245;&#243;" is Blue [TLN] and DOMINUS in military style text.  I only tried very quickly but it seems that only the standard alphabet can change color :(
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<a name = "lights">
+<br><b>Light Show</b><br><hr>
+If you set cg_railTrailTime up really high, say 9999999, the railTrails take a REALLY long time to fade away.  However, if you then take cg_railTrailTime down to something like 1000, then rails that where shot when cg_railTrailTime was set really high don't just fade away; they start to fade in and out in the order they were shot.  It makes for a pretty light show... unfortunitly I couldn't make a demo of this because it requires that cg_railTrailTime be changed during play, so you'll have to see it for yourself.
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<a name = "cheats">
+<br><b>Cheats</b><br><hr>
+Cheats can be enabled by using the command line param +set cheats 1
+<br>
+<br>notarget
+<br>noclip
+<br>give all/ammo/bullets/rockets/slugs/grenades/etc...<a name = "give">
+<br>god
+
+<br><br>
+<center><b>[ <a href = #return>Return to Listing</a> ]</b></center>
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<table width="100%">
+  <tr bgcolor="#626262">
+    <td align="left"><font color="#000000"><p id="p1"><span id="s1"><b>
+
+      d_* - Bots? <a name = "bots">
+
+    </b></span></p></font></td>
+  </tr>
+</table>
+
+<br>Since bots are not in the game yet these can not be tested, so please don't mail me saying that you can't get it to work.
+<br>
+<br>d_botaiming 0/1                  // turns on/off bot aiming?
+<br>d_botfreeze 0/1                  // like yelling "FREEZE!" at a bot then arresting it for assault with a deadly weapon :) - Tars_Tarkas
+<br>d_noroam 0/1                     // tells bots to roam around or not ?
+
+<br><br>
+<center><b>[ <a href = #return>Return to Listing</a> ]</b></center>
+<br>
+
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+<!-- ///////////////////////////////////////////////////////////////////////////////// -->
+
+<table width="100%">
+  <tr bgcolor="#626262">
+    <td align="left"><font color="#000000"><p id="p1"><span id="s1"><b>
+
+      Unknown <a name = "unknown">
+
+    </b></span></p></font></td>
+  </tr>
+</table>
+
+<br>r_fakeFullscreen 0/1             // ???
+<br>com_dropsim 0/1                  // ???
+<br>com_hunkMegs 20                  // Chnaged it to 200, restarted and it said com_hunkMegs 20 latched: 200 Function ?
+<br>debuggraph 0/1                   // Some kind of graph, don't know what it's graphing.
+<br>journal 0                        // ??? write-protected
+<br>changeVectors                    // prints "FIND_NEW_VECTORS not defined"...
+<br>cmd                              // sound like command, but what does it do?
+<br>setenv                           // env = environment ?
+<br>sectorlist                       // lists 64 sectors with the number of entities inside them, interpretion ?
+<br>touchFile <file>                 // prob sets timestap of <file> to current time
+<br>vstr <variablename>              // execute a variable command, don't know why?
+<br>z_state                          // reported "8413671 bytes in 2396 blocks" might have been the z-buffer
+<br>qport                            //the network port of the client ?, write-protected
+
+<br><br>
+<center><b>[ <a href = #return>Return to Listing</a> ]</b></center>
+
+<br><br><br><br><br><br>
+<br><br><br><br><br><br>
+<br><br><br><br><br><br>
+<br><br><br><br><br><br>
+<br><br><br><br><br><br>
+<br><br><br><br><br><br>
+<br><br><br><br><br><br>
+<br><br><br><br><br><br>
+<br><br><br><br><br><br>
+<br><br><br><br><br><br>
+<br><br><br><br><br><br>
+<br><br><br><br><br><br>
+<center>What are you doing down here?<br><a href = #return>Return to Listing</a></center>
+
+
+</font>
+</body>

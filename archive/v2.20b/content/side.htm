@@ -1,0 +1,152 @@
+<html><head><title>FI.SideBar</title>
+
+<style type="text/css">
+<!--
+a:link, a:visited { text-decoration: none }
+a:hover { text-decoration: underline overline }
+#p1 { margin-left: 10pt; margin-right: 10pt }
+#p999 { align: center; }
+#s999 { font: 5px Verdana, sans-serif; }
+-->
+</style>
+
+</head>
+
+<body background="images/backg1.jpg" bgcolor="#000000" text="#aaaaaa" link="#727272" vlink="#626262" alink="#000000">
+<font face="helvetica, sans-serif, verdana">
+
+<!-- Even though this only works in NN, and I personnally don't like NN, I left it in cuz it looks cool -->
+
+<layer NAME="a" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3faf" CLIP="0,0,3,3"></layer>
+<layer NAME="b" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3fbf" CLIP="0,0,3,3"></layer>
+<layer NAME="c" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3fcf" CLIP="0,0,3,3"></layer>
+<layer NAME="d" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3fdf" CLIP="0,0,3,3"></layer>
+<layer NAME="e" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3fef" CLIP="0,0,3,3"></layer>
+<layer NAME="f" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3fff" CLIP="0,0,3,3"></layer>
+
+<script LANGUAGE="JavaScript1.2">
+// <!--
+var userAgent=navigator.appName + " " + navigator.appVersion;
+var agentInfo=userAgent.substring(0, 12);
+if(agentInfo >= "Netscape 4.0")
+  {
+    window.captureEvents(Event.MOUSEMOVE); // Logo animation
+    var yBase = window.innerHeight/2;
+    var xBase = window.innerWidth/2;
+    var delay = 15;
+    var yAmpl = 10;
+    var yMax = 40;
+    var step = .2;
+    var ystep = .5;
+    var currStep = 0;
+    var tAmpl=1;
+    var Xpos = 50;
+    var Ypos = 50;
+    var j = 0;
+
+  function MoveHandler(evnt)
+    {
+      Xpos = evnt.pageX ;
+      Ypos = evnt.pageY ;
+    }
+
+  window.onMouseMove = MoveHandler;
+  function animateLogo()
+    {
+      yBase = window.innerHeight/4 ;
+      xBase = window.innerWidth/4;
+      for ( j = 0 ; j < 6 ; j++ )
+        {
+          document.layers[j].top = Ypos + Math.cos((20*Math.sin(currStep/(20+j)))+j*70)*yBase*(Math.sin(10+currStep/10)+0.2)*Math.cos((currStep + j*25)/10);
+          document.layers[j].left =Xpos + Math.sin((20*Math.sin(currStep/20))+j*70)*xBase*(Math.sin(10+currStep/(10+j))+0.2)*Math.cos((currStep + j*25)/10);
+        }
+      currStep += step;
+      setTimeout("animateLogo()", delay) ;
+    }
+
+  animateLogo()
+  }
+// -->
+</script>
+</LAYER>
+
+<b><br>
+
+  <a href="main.htm" target="main" onMouseOver="window.status='GoTo: Main' ;return true">
+  Main</a><br>
+
+  <a href="arch/arch.htm" target="main" onMouseOver="window.status='GoTo: News Archives' ;return true">
+  Archives</a><br>
+
+  <a href="download.htm" target="main" onMouseOver="window.status='GoTo: Download' ;return true">
+  Downloads</a><br>
+
+  <a href="links.htm" target="main" onMouseOver="window.status='GoTo: Links' ;return true">
+  Fused Links</a><br>
+
+  <a href="projects/tshirts/tshirts.htm" target="main" onMouseOver="window.status='GET YOUR FI T-SHIRT!!!' ;return true">
+  FI T-Shirts</a><br><br>
+
+  Development:<br>
+  <a href="projects/spark/spark01.htm" target="main" onMouseOver="window.status='GoTo: Project Spark' ;return true">
+  Spark</a><br>
+
+  <a href="gallery/gallery.htm" target="main" onMouseOver="window.status='GoTo: The Graphics Gallery' ;return true">
+  Gallery</a><br>
+
+  <a href="firetut.htm" target="main" onMouseOver="window.status='Learn how to do this stuff' ;return true">
+  Tutorials</a><br><br>
+
+  <b>Contact Us:</b><br>
+  Dominus - 1741076<br>
+  Calvrak - 8226647<br>
+  <!-- a href="" onmouseover="window.status='Mail Steel' ;return true">Steel</a> - 156873<br -->
+  <a href="404.htm" target="main" onMouseOver="window.status='Who are we anyway???' ;return true">FI Bio's</a><br>
+  </b>(icq#)<b>
+
+  <br><br>
+
+  Select Music:<br>
+  <a href="audio/none.htm" target="audio" onMouseOver="window.status='Music: None' ;return true">
+  None / Off</a><br>
+
+  <a href="audio/aryx.htm" target="audio" onMouseOver="window.status='Music: Blue Boxing' ;return true">
+  Aryx</a><br>
+
+  <a href="audio/bluebox.htm" target="audio" onMouseOver="window.status='Music: Blue Boxing' ;return true">
+  Blue Boxing</a><br>
+
+  <a href="audio/futured.htm" target="audio" onMouseOver="window.status='Music: Blue Boxing' ;return true">
+  Furture Runner...</a><br>
+
+  <a href="audio/armani.htm" target="audio" onMouseOver="window.status='Music: Blue Boxing' ;return true">
+  Armani Showers</a><br>
+
+  <a href="https://www.modplug.com/" target="_blank" onMouseOver="window.status='Get Modplug Player NOW!!!' ;return true" border="0">
+  xX GET MODPLUG Xx
+  </a>
+</b>
+
+<br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br>
+<br><br><br><br><br><br><br><br><br>
+
+
+<center>What are you doing down here?<center>
+
+<!-- FASTCOUNTER -->
+
+
+<!-- FASTCOUNTER -->
+
+</body></html>

@@ -1,0 +1,479 @@
+<html>
+<head>
+
+	<title>Fusion Industries: Coding News Archive 01</title>
+
+<style type="text/css">
+<!--
+body { color: #727272; background: #000; margin-left: 5px; margin-right: 5px; font: 15px; font-family: helvetica, sans-serif, verdana; }
+
+a:link, a:visited { text-decoration: none }
+
+a:hover { text-decoration: underline; color: "#a00" }
+
+#p1 { margin-left: 10pt; }
+
+#p999 { align: center; }
+
+#s1 { color: #000; }
+
+#s999 { font: 5px Verdana, sans-serif; }
+-->
+</style>
+
+</head>
+
+<body bgcolor="#000000" text="#727272" link="#006a81" vlink="#005a71" alink="#aa0000">
+<font face="helvetica, sans-serif, verdana">
+
+<center>
+<font face="helvetica, sans-serif, verdana">
+	Currently all the coding is done by Calvrak. 
+	<br>	
+	Here's what I (Calvrak) have been up to...
+</font>
+</center>
+
+<br>
+
+<center>
+  <table width="100%" align="center">
+
+<!-- New Subject Header: 9.10.98 Growing Up... --> 
+    <tr bgcolor="#2E3644">
+	<td>
+		<font color="#000000"><p id="p1"><span id="s1">
+		<b>9.10.98 </b>
+		</span></p></font>
+	</td>
+	</tr>
+	<tr>
+	<td>
+	Today I turn 18! I'm not doing anything special for it tonight, but I am going
+	to the Talon lan party and seeing Tori Amos on Tuesday, which is doubling as
+	my personal celebration. =)
+	</font><br><br>
+	</td>
+	</tr>
+
+<!-- New Subject Header: 8.27.98  Review: Ricochet Wireless Modem--> 
+    <tr bgcolor="#2E3644">
+	<td>
+		<font color="#000000"><p id="p1"><span id="s1">
+		<b>8.27.98 Review: Ricochet Wireless Modem</b>
+		</span></p></font>
+	</td>
+	</tr>
+	<tr>
+	<td>
+		Last week I bought a <a href="https://web.archive.org/web/19981212032334/http://www.ricochet.net:80/">Ricochet</a>
+	wireless modem. We bought it because we found that it was cheaper to buy the
+	modem and pay for the service versus paying for a phone line and a service. 
+	Here's my review of it: 
+
+	<br><br>
+
+		Overall, the Ricochet modem was easy to install and easy to use.
+	Although I found it was slow for transfering large streams of data, I
+	think it's well suited for general web browsing and other internet related
+	things that don't required a steady stream of data. This makes sense as the
+	modem is mostly designed for laptop users. 
+	
+	<br><br>
+
+		The full package came with the modem (28.8 equivilant), software,
+	cables, and Ricochet stickers. Installing the Ricochet modem was a
+	snap -- plug the cable in a com port, turn the modem on, and run the
+	setup software. I used it with my desktop, so I bought a 10 foot
+	cable for the modem to keep it from interfering with my speakers.
+
+	<br><br>
+
+		Connecting to the internet was very quick and fast. The modem
+	beeped a few times and then I was on. One nice thing was that I would
+	always connect at 38.4kbps, a large improvement of my normal 28.8kbps
+	connection. Although I was connected at a faster rate, the transfer
+	rate wasn't necessarily that fast. The transfer rate varied greatly,
+	usually transferring in bursts, sometimes big (2.3kbps), other times
+	small (0.2kbps&lt;), or sometimes it wouldn't transfer anything. I 
+	found that the rate varied depending on the time it was being used.
+	During the day, I averaged about 2.0kbps, while during the evening I
+	averaged around 1.3kbps. (These average values are from transfering
+	large files under NetVampire from different servers). I also found that
+	it had a harder time managing multiple connections (i.e. having 5 browser
+	windows downloading information) than using my phoneline-based modem.
+	However, it did	work nicely when only one or two browser windows were open.
+	
+	<br><br>
+	
+	Would I recommend it to anyone? Sure, as long as they weren't constantly
+	transferring large file. Everything worked nicely with no problems. The battery
+	life is as long or longer than some laptops' battery life -- 4 to 6 hours on 
+	one charge. If it weren't for the slow file transfers, I'd keep the modem. 
+	I'll give it a 7/10 rating (10 being the highest) for being very convienent and
+	easy to use, but a slow transfer rate prevents it from getting a higher rating. 
+
+	</font><br><br>
+	</td>
+	</tr>
+
+<!-- New Subject Header: 8.20.98 College --> 
+    <tr bgcolor="#2E3644">
+	<td>
+		<font color="#000000"><p id="p1"><span id="s1">
+		<b>8.20.98 College</b>
+		</span></p></font>
+	</td>
+	</tr>
+	<tr>
+	<td>
+	Dominus and I started college today. I'm only taking three classes, but they're
+	very hard. I'm not going to have as much free time as I used to. Oh well... 
+	only 18 more weeks to go <b>:</b>P
+	</font><br><br>
+	</td>
+	</tr>
+
+<!-- New Subject Header: 8.16.98  The Fog Clears... --> 
+    <tr bgcolor="#2E3644">
+	<td>
+		<font color="#000000"><p id="p1"><span id="s1">
+		<b>8.16.98 The Fog Clears...</b>
+		</span></p></font>
+	</td>
+	</tr>
+	<tr>
+	<td>
+	Here's something I was thinking about last night:
+	To do 3d rotations, a 3x3 matrix is required. This makes sense, after looking at the rotation
+	equations. What I didn't understand is why everyone uses a 4x4 matrix with | 0 0 0 1 | in the
+	last row and column. It turns out that the 4th column allows us to <i>translate</i> the
+	object! The 4th row is included just because it is nicer to use square matricies. 
+	<br><br>
+	I think I've also figured out why all my attempts at 3d rotations have failed (shrinking and
+	spiraling into the screen). The reason, I believe, is that I'm using INTs instead of FLOATs
+	for my position variables. I'll have to try this out sometime and see if it works.
+	<br><br>
+	Other things I've been working on:
+	<li><a href="https://web.archive.org/web/19990117031916/http://life.csu.edu.au:80/complex/tutorials/tutorial1.html">Conway's Game of Life / Celluar Automa</a>
+	<li>Two new Fusion Industries logos
+	<br>
+	We'll see how it goes...
+	</font><br><br>
+	</td>
+	</tr>
+
+<!-- New Subject Header: 8.11.98 Windows Coding --> 
+    <tr bgcolor="#2E3644">
+	<td>
+		<font color="#000000"><p id="p1"><span id="s1">
+		<b>8.11.98 Windows Coding</b>
+		</span></p></font>
+	</td>
+	</tr>
+	<tr>
+	<td>
+
+	I finally got the "Hello, Windows 95" code to compile! It turns out that I had to add the
+	location of two libraries in the compiler options area. I am getting more comfortable with
+	working with Win95 code. Here's an analogy for you: Windows coding is like learning how to
+	ride a bike -- you can read about it, watch shows about it, or even listen about other
+	people's experiences with it, but you'll never learn until you actually try it for yourself.
+	<br><br>
+	A while back I mentioned I entered the Co3 Coding contest. Well, the results are in and I took
+	(drumroll please...) <b>9th</b> place (out of 11 entries)! That ranking isn't very good at all,
+	but I'm not disappointed with it either. At least I didn't place last <b>=)</b> The contest
+	right now is simulating firecrackers, but I haven't had time to work on it, which is a shame,
+	because it would help me learn particle systems. Oh well...there's always the next contest.
+	<br><br>
+	In other news, Dominus, Superfro, Sethia, and I saw <a href="https://web.archive.org/web/19981212031911/http://www.pithemovie.com:80/">Pi</a>
+	last week at the Embarcadero in San Francisco. That had to have been one of the <b>coolest</b>
+	movies that I've ever seen. The beginning looks just like a demo, and techno music plays
+	throughout the movie. The music was so good that I even bought the soundtrack. When I get some
+	free time, I'd like to made a demo styled after the beginning of Pi. We'll see what happens....
+
+	</font><br><br>
+	</td>
+	</tr>
+<!-- New Subject Header: 8.7.98 The Answer Is Revealed... --> 
+    <tr bgcolor="#2E3644">
+	<td>
+		<font color="#000000"><p id="p1"><span id="s1">
+		<b>8.7.98 The Answer Is Revealed...</b>
+		</span></p></font>
+	</td>
+	</tr>
+	<tr>
+	<td>
+	Today was my last day at my job! It was my first official job; I held it for two years. 
+	I quit because I needed time for school, relaxation, and coding. Although I am happy to have
+	a bit of freedom (until school starts in a little more than a week, at least), I am sad to go
+	because I enjoyed the environment and being around the people I worked with. If you're wondering,
+	I basically did office stuff -- filing papers, updating prices, checking inventory, billing
+	customers, as well as recommending and troubleshooting the computers for the company. 
+		</font><br><br>
+	</td>
+	</tr>
+<!-- New Subject Header: 7.20.98 What's new with Calvrak? --> 
+    <tr bgcolor="#2E3644">
+	<td>
+		<font color="#000000"><p id="p1"><span id="s1">
+		<b>7.20.98 What's new with Calvrak...</b>
+		</span></p></font>
+	</td>
+	</tr>
+		
+	<tr>
+	<td>
+		I've been working some more with Windows 95 programming...well, that is, doing a
+		lot of reading. The good news is that I'm becoming comfortable with the way the
+		source looks and reads and the idea of an event-driven system vs. a time-based one.
+		The bad news is that I tried to compile the "Hello, Windows 95" source that came with
+		the book, and managed to get 3 linker errors. Oh well...
+		<br><br>
+		Here's an interesting(?) story of where I got my Win95 books from. A reviewer who worked for
+		a magazine (such as Microtimes or Computer Currents) donated three or so big boxes of brand
+		new books and software to the science department. My physics teacher put it up for grabs,
+		allowing people to buy the books from him for a few bucks. To make a long story short, 
+		I walked away with about 15 books dealing with C, Windows, and game programming. This took
+		place 2 years ago, and now I'm finally using them; I consider them an invaluable resource. 
+		<br><br>
+		If you're curious, I'm working through "Programming Windows 95", by <b>Charles Petzold</b>,
+		and have "Programming Windows 95 with MFC" and other references in the que.
+		<br><br>
+		My original goal was to have learned enough Windows programming to be able to port the 
+		Fusion Industries SB98 intro to Windows before school started. Now I'll be happy if I can
+		get some basic Windows code working before school starts. I've been working the whole summer
+		and that has taken up most of my time for coding. I'll leave it up to the reader to figure
+		out what I did to free up time for coding....and I'll give an answer in a few weeks. 
+		<b>E-mail </b> me (Calvrak) with your guesses!
+		<br>
+		</font><br><br>
+	</td>
+	</tr>
+<!-- New Subject Header: 7.11.98 Lan Party intro --> 
+    <tr bgcolor="#2E3644">
+	<td>
+		<font color="#000000"><p id="p1"><span id="s1">
+		<b>7.11.98 Sleep?</b>
+		</span></p></font>
+	</td>
+	</tr>
+		
+	<tr>
+	<td>
+		A lot of the recent coding news has found its way to the the main page, it seems.
+		I coded a pseudo-intro during Dominus' lan party from 3am to 10am Saturday 
+		morning. 
+		<br>
+		Download <a href = "../../downloads/fi_sleep.zip" onMouseOver="window.status='Get: Sleep? pseudo-intro' ;return true">
+		Sleep?</a> (about 53k).
+		<br>
+		I also finished the 
+<a href = "../../downloads/fi_eclps.zip" onMouseOver="window.status='Get: Co3 Eclipse Sim' ;return true">
+		eclipse sim</a> on July 1, 1998. 
+
+		<br>
+		</font><br><br>
+	</td>
+	</tr>
+<!-- New Subject Header: 6.29.98 Solar Eclipse Update --> 
+    <tr bgcolor="#2E3644">
+	<td>
+		<font color="#000000"><p id="p1"><span id="s1">
+		<b>6.29.98 Solar Eclipse Update</b>
+		</span></p></font>
+	</td>
+	</tr>
+		
+	<tr>
+	<td>
+		I've been spending all the free time I can get on the eclipse simulation.
+		<br>
+		So far, the eclipse features:
+		<menu>
+		<li>Texture-mapped sun and moon
+		<li>Color-changing sky
+		<li>Stars during the full eclipse
+		</menu>
+		Although it doesn't sound like or do much, it took a lot of hard work
+		(Almost <b><i>17 hours!</i></b>) to code a quality simulation. 
+		<br>
+		Look for the simulation in the next few days!
+		</font><br><br>
+	</td>
+	</tr>
+<!-- New Subject Header: 6.24.98 Solar Eclipse --> 
+    <tr bgcolor="#2E3644">
+	<td>
+		<font color="#000000"><p id="p1"><span id="s1">
+		<b>6.24.98 Solar Eclipse</b>
+		</span></p></font>
+	</td>
+	</tr>
+		
+	<tr>
+	<td>
+		Two days ago I came across the 
+		Co3 -
+		Educational Programming Contests Division  This is a biweekly contest for
+		modeling nature, and the winner takes home $25! ;). Past effects have included 
+		lightining, waterfalls, and clouds. The one I'm working on is modeling a solar
+		eclipse. So far I've put in 6 hours; I'm sure many more will go into it. The 
+		deadline is July 5, which isn't too far	away. If I finish, I'll post the 
+		results after I enter my program.
+		<br>
+		So far I've figured out a few key techniques that should help with my graphics
+		programming in the future, including edge tables and texture mapping. I'm pretty
+		excited about the posibilities with them. 
+		<br>
+		
+		</font><br><br>
+	</td>
+	</tr>
+<!-- New Subject Header: 6.8.98 Tutorials and plans for the future... --> 
+    <tr bgcolor="#2E3644">
+	<td>
+		<font color="#000000"><p id="p1"><span id="s1">
+		<b>6.8.98 Tutorials and plans for the future...</b>
+		</span></p></font>
+	</td>
+	</tr>
+		
+	<tr>
+	<td>
+		The tutorial section is now up! We'll be starting this month
+		with a tutorial on the fire effect.
+		<p>
+		I've done quite a bit with the distortion effect and I am very happy
+		with the results. In fact, I've started to work with 3d, <b><i>again</i></b>,
+		in hopes that I will be able to figure out how to rotate objects in 
+		3 space and ultimately end up being able to do all that neat phong
+		shading and cool 3d effects that you see in demos. I think part of the
+		reason I'm having a hard time is that I don't quite have the maths behind
+		all the matrixes and transformations needed for 3d stuff. Fortunatly, I'll
+		be starting linear algebra this summer, and that should help me figure
+		out how to do effects in 3d properly. Rotating an object in 2d is no
+		problem; you can see that I've managed to do it in our first demo, but when
+		it comes to 3d, it becomes a little bit trickier. I've got some of the
+		theory down, but it's implimenting it that has me confused. 
+		<p>Anyway, I've
+		got the whole summer ahead of me, and that should give me plenty of time
+		to figure it out. If not, I'll at least figure out other effects, finish
+		putting together another demo, and/or do some Windows programming. 
+		<p>
+		In other news, DominuS and I graduate this week! (Calvrak does a little
+		dance around his computer). On the other hand, we're both starting college
+		(if you can call it that) in the summer, therefore we get a 3-day summer
+		vacation before we start school again <b>;)</b>
+		</font><br><br>
+	</td>
+	</tr>
+
+<!-- New Subject Header: 5.27.98 Distortion --> 
+    <tr bgcolor="#2E3644">
+	<td>
+		<font color="#000000"><p id="p1"><span id="s1"><b>5.27.98 Distortion</b></span></p></font>
+	</td>
+	</tr>
+		
+	<tr>
+	<td>
+		I've put the motion blur aside for right now and started to work on 
+		distortion. Right now I'm getting some very good results. This will
+		definitly be in the upcoming demo. 
+		<br>
+		I'm going to post the first Fusion Industries tutorial on the fire effect
+		next week...so be on the lookout for it.
+		</font><br><br>
+	</td>
+	</tr>
+
+<!-- New Subject Header: 5.18.98 Motion Blur Log-->
+
+	<tr bgcolor="#2E3644">
+	<td>
+		<font color="#000000"><p id="p1"><span id="s1"><b>5.18.98 Motion Blur Log</b></span></p></font>
+	</td>
+	</tr>
+	<tr>
+	<td>
+		I've decided to post a log of what I've been doing for the 
+		upcoming demo, starting with the developments from last week (below).
+		<br>
+		Most recently I've been working with the feedback effect. The theory
+		behind it is easy to understand -- it's just like taking a video camera
+		and pointing it towards a TV -- but it's a bit trickier to code
+		effectively. 
+		<br>
+		I've got a physics final on Wednesday, so I've had to put off working on the
+		demo for a few days. Once I'm done with the final I should be able to devote 
+		more time towards it :)
+		</font><br><br>
+	</td>
+	</tr>
+<!-- New Subject Header: 5.13.98 Motion Blur Log -->
+
+	<tr bgcolor="#2E3644">
+	<td>
+		<font color="#000000"><p id="p1"><span id="s1"><b>5.13.98 Motion Blur Log</b></span></p></font>
+	</td>
+	</tr>
+	<tr>
+	<td>
+		These are the comments right out of the motion blur/feedback file. <br>
+		<br>
+<menu>
+<li><b>May 13, 1998</b> Time spent for the rest of today: 1 hour
+	<ul>
+	I got the effect working..but that's it. It works, but not really well.
+	</ul>
+<li><b>May 13, 1998</b> Time spent today (so far): 3 hours -> v0.001
+	<ul>
+	I've been playing around with the feedback concept some more.  I worked some more with 
+	transparent images. The main trouble was with Photoshop, mainly trying to assign the 
+	right colors to the right parts of the palette. I added a blur() function to the 
+	effects.c psudolibrary so I don't have to use the fire() to get a blur. Now the program
+	scales something and gives me a neat "smoke" effect ;) I'm going to leave this as v0.001
+	and move on to v0.002. 
+	</ul>
+<li><b>May 12, 1998</b> Time spent today: 0.5 hours
+	<ul>
+	The feedback theory is somewhat in effect. One buffer scales to the other and is 
+	blurred. It needs a lot of work. I spent most of the time today writing a fire 
+	tutorial (about 1 hour). I know I should have put more time into this, but it needed
+	to be done and I felt like writing it. It'll be posted on the Fusion Industries site =)
+	</ul>
+<li><b>May 11, 1998</b>  Time spent today: 1.5 hours
+	<ul>
+	Created. I'm using the source from grad0002.c and modifying it to work with. I figure that
+	all the right functions are in place, so it's just as easy to modify this than start a 
+	new one. All the comments up to May 9, 1998 in grad0002.c apply to this code, so I
+	included them, although I'm "resetting" the time put into this code. 
+	</ul>
+<li><b>May 9, 1998</b> Time spent today: 2 hours
+	<ul>
+	The year sprites (notice the plural sprite*s*) are now working. When one year zooms past the
+	camera another starts off in the distance to takes its place. Before I was having a
+	hard time reading the bottom half of the pcx array into the sprite array. It turns out that
+	the x and y coords are relative to the sprite_width and height and therefore with a 320x100
+	image the Grab_PCX_Image(frame,x,y) is (frame, 0, 1) instead of (frame,0,100). I hope that
+	wasn't too terribly confusing <g> Refer to the graph4.c file to help understand the solution.
+	I've put two hours alone into getting this to work properly.
+	</ul>
+</menu>
+	</font><br><br>
+	</td>
+	</tr>
+<!---- Link ---->
+  <tr>
+    <td>
+	If you haven't seen them yet, you can look at pictures from my
+	Mt. Whitney trip.
+    </td>
+  </tr>
+</table>
+</center>
+
+</font>
+</body></html>

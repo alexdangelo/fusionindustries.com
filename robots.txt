@@ -1,0 +1,5 @@
+# www.fusionindustries.com: all crawlers welcome, including AI crawlers.
+User-agent: *
+Allow: /
+
+Sitemap: https://www.fusionindustries.com/sitemap.xml

@@ -1,0 +1,237 @@
+<html><head><title>:: Fusion Industries :: Intro to Lisp ::</title>
+<meta http-equiv=pragma content=no-cache>
+<META name="description" content="Computer graphics research and development, tutorials, and demos">
+<META name="keywords" content="Game developer, Demos, OpenGL, DirectX, Graphics, Mp3, DOOM III, DOOM 3, GDC, E3, shaders, Cg, HLSL, research">
+<META name="copyright" content="(c)1998-2003 Fusion Industries">
+<style type=text/css>
+<!--
+a:link, a:visited { text-decoration: none }
+a:hover { text-decoration: underline overline }
+body           { font-family: Arial,Helvetica,Sans-Serif; margin-left: 0pt; margin-right: 0pt; margin-top: 0pt; margin-bottom: 0pt; scrollbar-face-color: 727272; scrollbar-shadow-color: #727272; scrollbar-highlight-color: #727272; scrollbar-3dlight-color: #A2A2A2; scrollbar-darkshadow-color: #424242; scrollbar-track-color: #000000; scrollbar-arrow-color: #000000 }input.text     { background-color: #000000; border-bottom: #999999 1px solid; border-left: #999999 1px solid; border-right: #999999 1px solid; border-top: #999999 1px solid; color: #BBBBBB; font-family: tahoma; font-size: 10pt}
+input.smbutton { background-color: #000000; border-bottom: #000000 0px solid; border-left: #000000 0px solid; border-right: #000000 0px solid; border-top: #000000 0px solid; color: #BBBBBB; font-family: tahoma; font-size: 9pt; font-weight: bold}
+-->
+</style>
+</head>
+<body bgcolor=#000000 text=#BBBBBB link=#DDDDDD vlink=#DDDDDD alink=>
+<font face=helvetica, sans-serif, verdana>
+<center>
+
+<table cellpadding=0 cellspacing=0 border=0>
+  <tr>
+    <td colspan=9><a href="../../../../index.html" ><img src="../../../../backimg/Title_Top01.jpg" width=714 height=49 border=0></a></td>
+  </tr>
+  <tr>
+    <td><img src="../../../../backimg/Title_Mid01.jpg" width=99 height=15 border=0></td>
+    <td><a  href="../../../../index.html"                     ><img src="../../../../backimg/Title_Mid02.jpg" width=59 height=15  border=0></a></td>
+    <td><a  href="../../../links.html"                    ><img src="../../../../backimg/Title_Mid03.jpg" width=54 height=15  border=0></a></td>
+    <td><a  href="../../../../archive/"           ><img src="../../../../backimg/Title_Mid04.jpg" width=79 height=15  border=0></a></td>
+    <td><a  href="../../../../downloads/download.html"               ><img src="../../../../backimg/Title_Mid05.jpg" width=108 height=15  border=0></a></td>
+    <td><a  href="../../../projects/projects.html"        ><img src="../../../../backimg/Title_Mid06.jpg" width=91 height=15  border=0></a></td>
+    <td><a  href="../../../images/gallery/gallery.html"   ><img src="../../../../backimg/Title_Mid07.jpg" width=80 height=15  border=0></a></td>
+    <td><a  href="../../lore.html"                ><img src="../../../../backimg/Title_Mid08a.jpg" width=97 height=15 border=0></a></td>
+    <td><img src="../../../../backimg/Title_Mid09.jpg" width=47 height=15 border=0></td>
+  </tr>
+  <tr>
+    <td><img src="../../../../backimg/Title_Lwr01.jpg" width=99 height=17 border=0></td>
+    <td colspan=8></td>
+  </tr>
+</table>
+<br>
+<!-- No header name specified --><br>
+
+<table width="720">
+  <tr>
+    <td align="center">
+
+<!-- Updated Feb 25, 2003 by AD -- removed forms -->
+
+<center>
+<table width="100%">
+  <tr>
+
+    <td align="left" valign="top">
+      Tutorials
+      <ul>
+        <li><a href="fi-matrixmath.html">Matrix Math</a></li>
+        <li><a href="fi-lisp.html">Lisp Tutorial</a></li>
+        <li><a href="fi-fire.html">Fire Tutorial</a></li>
+        
+      </ul>
+    </td>
+
+    
+    <td align="left" valign="top">
+      Articles
+      <ul>
+        <li><a href="../articles/fi-software-design.html">Software Design</a></li>
+        <li><a href="../articles/fi-reading-papers.html">Reading Technical Papers (NEW)</a></li>
+        <li><a href="../articles/fi-faq-cg.html">Cg and HLSL FAQ</a></li>
+      </ul>
+    </td>
+
+    <td align="left" valign="top">
+      Misc
+      <ul>
+        <li><a href="../../misc/words.html">Words</a></li>
+        <li><a href="../../misc/e-i-pi-1-proof.html">Proof: e ^ (i * pi) + 1 = 0</a></li>
+      </ul>
+    </td>
+
+  </tr>
+</table>
+</center>
+
+<p>
+<p>
+      <table cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+          <td>
+            <table cellpadding="0" cellspacing="0" border="0" align="center">
+              <tr>
+                <B><FONT size=4>Intro to Lisp</FONT></B>&nbsp;<FONT size=-2>[Monday, October 21th,
+                2002 - Alex "Calvrak"]</FONT>
+
+              </tr>
+              <tr><td colspan="2"><img src="../../../images/HorzRule.jpg" width=698 height=3 border="0"></td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td>
+          <font face="helvetica, sans-serif, verdana"><br>
+
+<p align="justify">
+
+Lisp is a functional programming language, which basically means that ideally only function return values and no explicit symbols (aka variables) are used. However, sometimes it is necessary or convenient to use a symbol. A symbol's type is that of its data (compared to procedural languages, such as C, which have explicit variable types (i.e. char, int, float)) This means that symbols can store anything, from atoms and lists to functions and whole programs, which are really just big lists.
+
+<p align="justify">
+Everything is lisp is either an atom or a list (technically called an S-expression).
+<ul>
+  <li>Atoms are single values, such as 'A, 'dog, "Hello world", etc. (The <b>'</b> tells lisp not to interpret what follows it right away)</li>
+  <li>Lists are composed of atoms, symbols (the term for lisp's "variables") or be the empty list (represented either as () or NIL)</li>
+</ul>
+
+<p align="justify">
+
+Example lists:
+<pre>
+(4 3 4)               ;;; list of numbers
+(A B C)               ;;; list of symbols
+(A B (C (D E)) F (G)) ;;; list with nested lists
+('cat 'dog "African elephant") ;;; list of atoms
+</pre>
+
+<p align="justify">
+Since lisp is interpreted, we can interactively execute a function or snippet of code.
+
+<p align="justify">
+Simple mathematical functions, such as +,-,/,*, etc can be done as follows:
+<pre>
+(+ 1 1)        ;;; returns 2
+(* 2 3)        ;;; returns 6
+(- 20 (* 3 4)) ;;; returns 8
+</pre>
+etc.
+
+<p align="justify">
+
+Similarly, functions can be called using the same syntax. For example,
+(function-name param1 param2) would call function-name with parameters param1 and param2
+
+<p align="justify">
+
+We define functions using the keyword "defun".
+
+<pre>
+;;;a factorial function
+(defun factorial (n)
+ (if (= n 0) 1               ;;; return 1
+     (* n (fact (- n 1))) )) ;;; else return factorial(n-1)
+</pre>
+
+<p align="justify">
+
+In the factorial example, 1 is returned when n equals zero, otherwise we return the factorial of the rest of the numbers. In fact, for any function, the last statement executed is returned by default. However, we can override what is being returned by using the "return" keyword in place of what would be returned. On a side note, lists are terminated by matching the parens enclosing the statement.
+
+<p align="justify">
+
+We can set symbols using the "setf" macro. For example,
+<pre>
+(setf alpha '(1 2 3)) ;;; sets the symbol "alpha" to the list (1 2 3)
+(setf result sqrt(4)) ;;; sets the symbol "result" to 2
+</pre>
+
+Lisp has several core functions that allow for some basic manipulations on lists.
+
+<p align="justify">
+
+List -- creates a list from a series of atoms
+<pre>
+(list 'a 'b 'c) ;;; returns (a b c)
+
+(first '(a b c))        ;;; returns a, the first symbol in the list
+(rest  '(a b c))        ;;; returns (b c), everything after the first symbol
+(last  '(a b c))        ;;; returns (c), the very last symbol
+(first (rest '(a b c))) ;;; returns b
+(reverse '(a b c))      ;;; returns (b c a)
+(append '(a b c) '(d))  ;;; returns (a b c d)
+(apply '+ '(1 2 3))     ;;; returns 6; apply uses the function + on all the elements
+(mapcar #'1+ '(1 2 3))  ;;; returns (2 3 4); uses the add-one function on each element
+</pre>
+
+So, there's a brief overview of what lisp is and simple things that can be done with it.
+
+<p align="justify">
+<b>Sample Usage</b>
+<br>
+For kicks, here's my 1st-place winning agent that plays the game "election", just so you can see a pseudo-real-world example of it being used. Hopefully it'll make sense without describing everything.
+
+<p align="justify">
+
+You tell it how many votes it gets and it returns a ballot (aka list) of its voting record.
+
+<p align="justify">
+
+If you call it as such:
+<pre>(AgentRndHigh 10 6)</pre>
+
+It might return:
+<pre>(0 1 0 2 4 3) ;;; 6 position, 10 votes total</pre>
+
+<pre>
+-----------------------------------------------------------------------
+;;; AgentRndHigh
+;;; Plays random numbers towards the upper range of [max_value/2,max_value]
+;;; the max_value is a constant, which is 5*num_players possible scoring "columns"
+;;; the num_votes is how many votes we get for this round
+(defun AgentRndHigh( num_votes max_value )
+  (setf ballot (Repeat 0 max_value)) ;;; generate a ballot of 0s (0 0 0...0)
+  (dotimes (i num_votes)
+	  (setf pos (+(/ max_value 2)(random (/ max_value 2))))
+	  (setf (nth pos ballot) (1+ (nth pos ballot)))) ;; add a vote for a random position
+  (return ballot)
+)
+</pre>
+
+        </font>
+        </td>
+        </tr>
+
+      </table>
+
+<center>
+<img  src= "../../../images/HorzRule.jpg" width=698 height=3><br><br>
+[  <a href="../../../../index.html"                    >News</a>
+|| <a href="../../../links.html"                   >Links</a>
+|| <a href="../../../../archive/"          >Archives</a>
+|| <a href="../../../../downloads/download.html"              >Downloads</a>
+|| <a href="../../../projects/projects.html"       >Projects</a>
+|| <a href="../../../images/gallery/gallery.html"  >Gallery</a>
+|| <a href="../../lore.html"               >Lore, etc</a>
+]<br>
+</center>
+
+    </td>
+  </tr>
+</table>
+</body></html>

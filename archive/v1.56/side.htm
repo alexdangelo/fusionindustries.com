@@ -1,0 +1,154 @@
+<html>
+<head>
+	<title>Fusion Industries: Side Menu Bar</title>
+
+<style type="text/css"><!--
+body { color: #727272; font: 15px; margin-left: 5px; font-family: helvetica, sans-serif, verdana; }
+
+a:link, a:visited { text-decoration: none }
+
+a:hover { text-decoration: underline; color: "#a00" }
+
+#s1 { color: #000; }
+
+#s3 { text-decoration: underline; color: "#a00" }
+
+--></style>
+
+</head>
+
+<body bgcolor="000000" background="content/graphics/bin.gif" text="#727272" link="#576680" vlink="#005a71" alink="#aa0000">
+
+<layer NAME="a" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3faf" CLIP="0,0,3,3"></layer>
+<layer NAME="b" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3fbf" CLIP="0,0,3,3"></layer>
+<layer NAME="c" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3fcf" CLIP="0,0,3,3"></layer>
+<layer NAME="d" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3fdf" CLIP="0,0,3,3"></layer>
+<layer NAME="e" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3fef" CLIP="0,0,3,3"></layer>
+<layer NAME="f" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3fff" CLIP="0,0,3,3"></layer>
+
+<script LANGUAGE="JavaScript1.2">
+
+// CODE BY DOMINUS!!!
+// like always, i can't stop you from stealing this... but plz give credit where due, thnx.
+// <!--
+var userAgent=navigator.appName + " " + navigator.appVersion;
+var agentInfo=userAgent.substring(0, 12);
+if(agentInfo >= "Netscape 4.0")
+  {
+    window.captureEvents(Event.MOUSEMOVE); // Logo animation
+    var yBase = window.innerHeight/2;
+    var xBase = window.innerWidth/2;
+    var delay = 15;
+    var yAmpl = 10;
+    var yMax = 40;
+    var step = .2;
+    var ystep = .5;
+    var currStep = 0;
+    var tAmpl=1;
+    var Xpos = 50;
+    var Ypos = 50;
+    var j = 0;
+
+  function MoveHandler(evnt)
+    {
+      Xpos = evnt.pageX ;
+      Ypos = evnt.pageY ;
+    }
+
+  window.onMouseMove = MoveHandler;
+  function animateLogo()
+    {
+      yBase = window.innerHeight/4 ;
+      xBase = window.innerWidth/4;
+      for ( j = 0 ; j < 6 ; j++ )
+        {
+          document.layers[j].top = Ypos + Math.cos((20*Math.sin(currStep/(20+j)))+j*70)*yBase*(Math.sin(10+currStep/10)+0.2)*Math.cos((currStep + j*25)/10);
+          document.layers[j].left =Xpos + Math.sin((20*Math.sin(currStep/20))+j*70)*xBase*(Math.sin(10+currStep/(10+j))+0.2)*Math.cos((currStep + j*25)/10);
+        }
+      currStep += step;
+      setTimeout("animateLogo()", delay) ;
+    }
+
+  animateLogo()
+  }
+// -->
+</script>
+</LAYER>
+
+<b>
+
+<center>
+<img src="content/graphics/fusion_s.gif">
+<table bgcolor="2E3644" width="150">
+   <tr>
+      <th>
+         <font color="#000000"><span id="s1"><b>
+         INDUSTRIES
+         </b></span></font>
+      </th>
+   </tr>
+</table>
+</center>
+
+<br>
+  <a href="content/main.htm" target="main" onMouseOver="window.status='GoTo: Main' ;return true">
+  Main</a>
+<br>
+  <a href="content/arch/arch.htm" target="main" onMouseOver="window.status='GoTo: News Archives' ;return true">
+  Archives</a>
+<br>
+  <a href="content/download.htm" target="main" onMouseOver="window.status='GoTo: Download' ;return true">
+  Downloads</a>
+<br>
+  <a href="content/links.htm" target="main" onMouseOver="window.status='GoTo: Links' ;return true">
+  Fused Links</a>
+
+<br><br>
+Coding:<br>
+  <a href="content/codenews.htm" target="main" onMouseOver="window.status='GoTo: Coding News' ;return true">
+  Coding News</a>
+<br>
+  <a href="content/firetut.htm" target="main" onMouseOver="window.status='GoTo: Tutorials' ;return true">
+  Tutorials</a>
+
+<br><br>
+Media:<br>
+  <a href="content/gallery/gallery.htm" target="main" onMouseOver="window.status='GoTo: Graphics' ;return true">
+  Graphics</a>
+<br>
+  <a href="content/tracking.htm" target="main" onMouseOver="window.status='GoTo: Tracking' ;return true">
+  Tracking</a>
+
+<br><br>
+Select Music:<br>
+  <a href="content/audio/none.htm" target="audio" onMouseOver="window.status='Music: None' ;return true">
+  ::none::</a>
+<br>
+  <a href="content/audio/244.htm" target="audio" onMouseOver="window.status='Music: 244' ;return true">
+  244</a>
+<br>
+  <a href="content/audio/bluebox.htm" target="audio" onMouseOver="window.status='Music: Blue Boxing' ;return true">
+  Blue Boxing</a>
+<br>
+
+<br>
+<b>Contact Us:</b><br>
+Dominus - 1741076<br>
+Calvrak - 8226647<br>
+</b>
+(icq#)
+
+<br><br>
+
+<center>
+
+  <a href="https://web.archive.org/web/19990117015755/http://www.unik.no/%7Erobert/hifi/dvd/divx.html" target="main" onMouseOver="window.status='GoTo: 3 Good and 33 Bad Things About Divx' ;return true">
+    <img src="content/graphics/divxlogo.gif" border="0"> 
+  </a>
+
+  <br><br>
+
+  <img src="content/graphics/notepad.gif">
+
+</center>
+</body></html>

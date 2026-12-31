@@ -1,0 +1,126 @@
+<html>
+<head>
+	<title>Fusion Industries: Side Menu Bar</title>
+
+<style type="text/css"><!--
+body { color: #727272; font: 15px; margin-left: 5px; font-family: helvetica, sans-serif, verdana; }
+
+a:link, a:visited { text-decoration: none }
+
+a:hover { text-decoration: underline; color: "#a00" }
+
+#s1 { color: #000; }
+
+#s3 { text-decoration: underline; color: "#a00" }
+
+--></style>
+
+</head>
+
+<body bgcolor="000000" text="#727272" link="#576680" vlink="#005a71" alink="#aa0000">
+
+<layer NAME="a" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3faf" CLIP="0,0,3,3"></layer>
+<layer NAME="b" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3fbf" CLIP="0,0,3,3"></layer>
+<layer NAME="c" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3fcf" CLIP="0,0,3,3"></layer>
+<layer NAME="d" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3fdf" CLIP="0,0,3,3"></layer>
+<layer NAME="e" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3fef" CLIP="0,0,3,3"></layer>
+<layer NAME="f" LEFT="10" TOP="10" VISIBILITY="SHOW" BGCOLOR="#2f3fff" CLIP="0,0,3,3"></layer>
+
+<script LANGUAGE="JavaScript1.2">
+
+// CODE BY DOMINUS!!!
+// like always, i can't stop you from stealing this... but plz give credit where due, thnx.
+// <!--
+var userAgent=navigator.appName + " " + navigator.appVersion;
+var agentInfo=userAgent.substring(0, 12);
+if(agentInfo >= "Netscape 4.0")
+  {
+    window.captureEvents(Event.MOUSEMOVE); // Logo animation
+    var yBase = window.innerHeight/2;
+    var xBase = window.innerWidth/2;
+    var delay = 15;
+    var yAmpl = 10;
+    var yMax = 40;
+    var step = .2;
+    var ystep = .5;
+    var currStep = 0;
+    var tAmpl=1;
+    var Xpos = 50;
+    var Ypos = 50;
+    var j = 0;
+
+  function MoveHandler(evnt)
+    {
+      Xpos = evnt.pageX ;
+      Ypos = evnt.pageY ;
+    }
+
+  window.onMouseMove = MoveHandler;
+  function animateLogo()
+    {
+      yBase = window.innerHeight/4 ;
+      xBase = window.innerWidth/4;
+      for ( j = 0 ; j < 6 ; j++ )
+        {
+          document.layers[j].top = Ypos + Math.cos((20*Math.sin(currStep/(20+j)))+j*70)*yBase*(Math.sin(10+currStep/10)+0.2)*Math.cos((currStep + j*25)/10);
+          document.layers[j].left =Xpos + Math.sin((20*Math.sin(currStep/20))+j*70)*xBase*(Math.sin(10+currStep/(10+j))+0.2)*Math.cos((currStep + j*25)/10);
+        }
+      currStep += step;
+      setTimeout("animateLogo()", delay) ;
+    }
+
+  animateLogo()
+  }
+// -->
+</script>
+</LAYER>
+
+<b><br>
+
+  <a href="content/main.htm" target="main" onMouseOver="window.status='GoTo: Main' ;return true">
+  Main</a><br>
+
+  <a href="content/arch/arch.htm" target="main" onMouseOver="window.status='GoTo: News Archives' ;return true">
+  Archives</a><br>
+
+  <a href="content/download.htm" target="main" onMouseOver="window.status='GoTo: Download' ;return true">
+  Downloads</a><br>
+
+  <a href="content/links.htm" target="main" onMouseOver="window.status='GoTo: Links' ;return true">
+  Fused Links</a><br><br>
+
+Lab:<br>
+  <a href="content/codenews.htm" target="main" onMouseOver="window.status='Our Latest Discovered Developments' ;return true">
+  Latest News</a><br>
+
+  <a href="content/firetut.htm" target="main" onMouseOver="window.status='Learn how to do this stuff' ;return true">
+  Tutorials</a><br><br>
+
+Development:<br>
+  <a href="content/projects/spark/spark01.htm" target="main" onMouseOver="window.status='GoTo: Project Spark' ;return true">
+  Spark</a><br>
+
+  <a href="content/gallery/gallery.htm" target="main" onMouseOver="window.status='GoTo: The Graphics Gallery' ;return true">
+  Gallery</a><br><br>
+
+<b>Contact Us:</b><br>
+Dominus - 1741076<br>
+Calvrak - 8226647<br>
+Steel - 156873<br>
+<a href="content/bio.htm" target="main" onMouseOver="window.status='Who are we anyway???' ;return true">FI Bio's</a><br>
+
+</b>(icq#)<b>
+
+<br><br>
+
+Select Music:<br>
+  <a href="content/audio/none.htm" target="audio" onMouseOver="window.status='Music: None' ;return true">
+  ::none::</a><br>
+
+  <a href="content/audio/bluebox.htm" target="audio" onMouseOver="window.status='Music: Blue Boxing' ;return true">
+  Blue Boxing</a><br>
+
+  <a href="content/audio/244.htm" target="audio" onMouseOver="window.status='Music: 244' ;return true">
+  244</a><br>
+</b>
+</body></html>

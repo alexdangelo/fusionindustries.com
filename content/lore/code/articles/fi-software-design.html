@@ -1,0 +1,234 @@
+<html><head><title>:: Fusion Industries :: A Software Design Process ::</title>
+<meta http-equiv=pragma content=no-cache>
+<META name="description" content="Computer graphics research and development, tutorials, and demos">
+<META name="keywords" content="Game developer, Demos, OpenGL, DirectX, Graphics, Mp3, DOOM III, DOOM 3, GDC, E3, shaders, Cg, HLSL, research">
+<META name="copyright" content="(c)1998-2003 Fusion Industries">
+<style type=text/css>
+<!--
+a:link, a:visited { text-decoration: none }
+a:hover { text-decoration: underline overline }
+body           { font-family: Arial,Helvetica,Sans-Serif; margin-left: 0pt; margin-right: 0pt; margin-top: 0pt; margin-bottom: 0pt; scrollbar-face-color: 727272; scrollbar-shadow-color: #727272; scrollbar-highlight-color: #727272; scrollbar-3dlight-color: #A2A2A2; scrollbar-darkshadow-color: #424242; scrollbar-track-color: #000000; scrollbar-arrow-color: #000000 }input.text     { background-color: #000000; border-bottom: #999999 1px solid; border-left: #999999 1px solid; border-right: #999999 1px solid; border-top: #999999 1px solid; color: #BBBBBB; font-family: tahoma; font-size: 10pt}
+input.smbutton { background-color: #000000; border-bottom: #000000 0px solid; border-left: #000000 0px solid; border-right: #000000 0px solid; border-top: #000000 0px solid; color: #BBBBBB; font-family: tahoma; font-size: 9pt; font-weight: bold}
+-->
+</style>
+</head>
+<body bgcolor=#000000 text=#BBBBBB link=#DDDDDD vlink=#DDDDDD alink=>
+<font face=helvetica, sans-serif, verdana>
+<center>
+
+<table cellpadding=0 cellspacing=0 border=0>
+  <tr>
+    <td colspan=9><a href="../../../../index.html" ><img src="../../../../backimg/Title_Top01.jpg" width=714 height=49 border=0></a></td>
+  </tr>
+  <tr>
+    <td><img src="../../../../backimg/Title_Mid01.jpg" width=99 height=15 border=0></td>
+    <td><a  href="../../../../index.html"                     ><img src="../../../../backimg/Title_Mid02.jpg" width=59 height=15  border=0></a></td>
+    <td><a  href="../../../links.html"                    ><img src="../../../../backimg/Title_Mid03.jpg" width=54 height=15  border=0></a></td>
+    <td><a  href="../../../../archive/"           ><img src="../../../../backimg/Title_Mid04.jpg" width=79 height=15  border=0></a></td>
+    <td><a  href="../../../../downloads/download.html"               ><img src="../../../../backimg/Title_Mid05.jpg" width=108 height=15  border=0></a></td>
+    <td><a  href="../../../projects/projects.html"        ><img src="../../../../backimg/Title_Mid06.jpg" width=91 height=15  border=0></a></td>
+    <td><a  href="../../../images/gallery/gallery.html"   ><img src="../../../../backimg/Title_Mid07.jpg" width=80 height=15  border=0></a></td>
+    <td><a  href="../../lore.html"                ><img src="../../../../backimg/Title_Mid08a.jpg" width=97 height=15 border=0></a></td>
+    <td><img src="../../../../backimg/Title_Mid09.jpg" width=47 height=15 border=0></td>
+  </tr>
+  <tr>
+    <td><img src="../../../../backimg/Title_Lwr01.jpg" width=99 height=17 border=0></td>
+    <td colspan=8></td>
+  </tr>
+</table>
+<br>
+<!-- No header name specified --><br>
+
+<table width="720">
+  <tr>
+    <td align="center">
+
+<!-- Updated Feb 25, 2003 by AD -- removed forms -->
+
+<center>
+<table width="100%">
+  <tr>
+
+    <td align="left" valign="top">
+      Tutorials
+      <ul>
+        <li><a href="../tutorials/fi-matrixmath.html">Matrix Math</a></li>
+        <li><a href="../tutorials/fi-lisp.html">Lisp Tutorial</a></li>
+        <li><a href="../tutorials/fi-fire.html">Fire Tutorial</a></li>
+        
+      </ul>
+    </td>
+
+    
+    <td align="left" valign="top">
+      Articles
+      <ul>
+        <li><a href="fi-software-design.html">Software Design</a></li>
+        <li><a href="fi-reading-papers.html">Reading Technical Papers (NEW)</a></li>
+        <li><a href="fi-faq-cg.html">Cg and HLSL FAQ</a></li>
+      </ul>
+    </td>
+
+    <td align="left" valign="top">
+      Misc
+      <ul>
+        <li><a href="../../misc/words.html">Words</a></li>
+        <li><a href="../../misc/e-i-pi-1-proof.html">Proof: e ^ (i * pi) + 1 = 0</a></li>
+      </ul>
+    </td>
+
+  </tr>
+</table>
+</center>
+
+<p>
+<p>
+      <table cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+          <td>
+            <table cellpadding="0" cellspacing="0" border="0" align="center">
+              <tr>
+                <B><FONT size=4>A Software Design Process</FONT>
+                <br><FONT size=2><i>(or, Pseudocode, Paper, Planning, Power!)</i></FONT></B>&nbsp;
+                <FONT size=-2>[Tuesday, February 25th, 2003 - Alex "Calvrak"]</FONT>
+
+              </tr>
+              <tr><td colspan="2"><img src="../../../images/HorzRule.jpg" width=698 height=3 border="0"></td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td>
+          <font face="helvetica, sans-serif, verdana"><br>
+
+<!-------------------------------------------------------------------------->
+
+<!-- <h1>A Software Design Process</h1> -->
+<small>
+"Programming is about <i>thinking</i>, not <i>typing</i>" 
+<br>
+-Jeff Straus
+</small>
+
+<h2>Introduction</h2>
+<!-- ------------------------------------------ -->
+Often times when there is a new project to work on, the temptation is to sit down in front of the computer and start writing code on the fly. This can work if you're writing a tiny program, experimenting, or if you're just lucky, but it will mostly hold you back from writing a great program due to the time-obliterating processes of compile-and-test, and a likely cumbersome, inflexible design.
+<p>
+The main benefits of design before coding is: a clear understanding of the project, a well-thought out, flexible solution, and a roadmap to complete it.
+
+<br><img src="../../../images/HorzRule.jpg" width=698 height=3 border="0">
+
+<h2>Planning Process</h2>
+<!-- ------------------------------------------ -->
+When I start a new project, I plan and design my code way before I even think about firing up my favorite editor and compiler. For the relatively small projects I work on, the planning and design process takes a few days. However, the time and frustration saved is well worth the effort and time invested in planning.
+
+
+<h3>The First Day</h3>
+<!-- ------------------------------------------ -->
+When I initially start working on a project, I usually spend my time getting as much information as I can on the subject. <a href="https://www.google.com" target=_blank>Google</a> is an invaluable resource for finding websites, tutorials, source code, and academic papers (Siggraph, Eurographics, etc). My collection of language, design, and graphics books come in handy too.
+
+
+<h3>The Second Day</h3>
+<!-- ------------------------------------------ -->
+The second day is spent really understanding the project and figuring out all the different components and algorithms I'll need to complete the project. This is often accompanied by an intense state of confusion and lack of connectivity. Some design is done, but components aren't well connected or designed to work well with each other.
+
+
+<h3>The Third Day</h3>
+<!-- ------------------------------------------ -->
+The third day is pure design and refinement. After letting ideas gel in my mind overnight (and having a good night's sleep or a good nap), my mind becomes clear and focused, and I furiously write down pseudocode on regular white paper. Plain paper and pseudocode are very powerful tools for designing code (and as a side note, Software Development magazine recently awarded 3x5" cards with an honorary tool award). It's easy to create, modify, and redesign code when it's just a sketch on paper. When writing on a monitor, you only have the screen space to work with, but with paper, it's easy to spread it all out around you.
+<p>
+Here's an example of before and after of sketching out code on paper:
+<br>
+<center>
+  <table>
+  <tr>
+    <td><a href="sdp-images/cloud01before.jpg" target=_blank ><img border=0 src="sdp-images/cloud01before-small.jpg" alt="Cloud Notes v1 page 1"></a></td>
+    <td><a href="sdp-images/cloud02before.jpg" target=_blank ><img border=0 src="sdp-images/cloud02before-small.jpg" alt="Cloud Notes v1 page 2"></a></td>
+    <td><a href="sdp-images/cloud03after.jpg"  target=_blank ><img border=0 src="sdp-images/cloud03after-small.jpg"  alt="Cloud Notes v2 page 1"></a></td>
+    <td><a href="sdp-images/cloud04after.jpg"  target=_blank ><img border=0 src="sdp-images/cloud04after-small.jpg"  alt="Cloud Notes v2 page 2"></a></td>
+  </tr>
+  <tr>
+    <td><center>Before pg1</center></td>
+    <td><center>Before pg2</center></td>
+    <td><center>After pg1</center></td>
+    <td><center>After pg2</center></td>
+  </tr>
+  </table>
+</center>
+
+<center>
+(based on Mark J. Harris' real-time cloud research at <a href="https://web.archive.org/web/20031216163415/http://www.cs.unc.edu/~harrism/clouds/RTCRPubs.html" target=_blank>www.cs.unc.edu/~harrism/clouds/RTCRPubs.html</a>)
+</center>
+
+
+<h3>The Fourth Day</h3>
+<!-- ------------------------------------------ -->
+The fourth day is when coding starts. A framework (or skeleton) of how the code will eventually be put together is created, with empty functions (or stubs) acting as placeholders to where real code will go later on.
+
+
+<h3>Days until Completion</h3>
+<!-- ------------------------------------------ -->
+The rest of the days are spent filling in the code, maintaining documentation (with <a href="https://www.doxygen.org" target=_blank>doxygen-style</a> comments), testing, refactoring, and fixing bugs. Coding can go on forever, since its fun to keep adding features, but there has to be a stopping point, whether its a milestone, deadline, or even to try something else out.
+
+<br><img src="../../../images/HorzRule.jpg" width=698 height=3 border="0">
+
+<h2>Common Problems</h2>
+<!-- ------------------------------------------ -->
+Sometimes design alone is not enough. Problems that weren't foreseen can be run into, such as adding a new feature to an inflexible design, or sometimes its just due to lack of experience or realizing what's really needed.
+<p>
+For example, I recently finished writing a radiosity rendering program. Conceptually it's pretty easy -- light emits energy that other surfaces absorb and reflect, and as the light bounces off all the surfaces, the room becomes illuminated. However, there are a lot of little components that need to be handled, managed, implemented, and kept track of to make it all happen.
+<p>
+Although I went through the design process I described before, my solution ran into some connectivity problems that I didn't anticipate. Fortunately I was able to make it work, but the design was pretty garbled in the end. This example is also one of the reasons why there are so many versions of any given piece of software out there. (The other, of course, is to make more money by selling a "new and improved" product).
+
+<br><img src="../../../images/HorzRule.jpg" width=698 height=3 border="0">
+
+<h2>Conclusion</h2>
+<!-- ------------------------------------------ -->
+In summary, plan your code before you write it. Coding will be more fun, easier to do, and programmers who come after you to maintain or learn from your code will benefit too.
+
+<br><img src="../../../images/HorzRule.jpg" width=698 height=3 border="0">
+
+<h2>More Information</h2>
+<!-- ------------------------------------------ -->
+<h4>For general information related to programming and graphics:</h4>
+<ul>
+  <li><a href="https://www.flipcode.com" target=_blank>Flipcode.com</a>: By far the best resource on the web for game and graphics news, articles, tips, and help.</li>
+  <li><a href="https://web.archive.org/web/20040109213117/http://freespace.virgin.net:80/hugo.elias/" target=_blank>Hugo Elias</a>: An incredible amount of well-written information on graphics programming techniques by Hugo Elias.</li>
+  <li><a href="https://www.google.com" target=_blank>Google</a>: When you want everything you can get on any topic.</li>
+</ul>
+
+<h4>Must-Have Books</h4>
+<!-- BN link to Code Complete -->
+<b>Code Complete</b>
+<P>This is one of the best books ever written on the whole process of creating code, including design, coding, testing, and management. A must-read for any programmer at any level of experience.
+<p>
+
+<!-- BN link to Design Patterns -->
+<b>Design Patterns: Elements of Reusable Object-Oriented Software</b>
+<P>A book on "reusable design". A collection of well-designed approaches to solutions to typical problems in programming. The "patterns", as they call them, are not language specific, although there are examples diagrammed with UML and given in C++, Smalltalk, and other languages. Patterns include creational, structural, and behavioral approaches. A must for any serious programmer.
+<p>
+
+</font>
+        </td>
+        </tr>
+
+      </table>
+
+<center>
+<img  src= "../../../images/HorzRule.jpg" width=698 height=3><br><br>
+[  <a href="../../../../index.html"                    >News</a>
+|| <a href="../../../links.html"                   >Links</a>
+|| <a href="../../../../archive/"          >Archives</a>
+|| <a href="../../../../downloads/download.html"              >Downloads</a>
+|| <a href="../../../projects/projects.html"       >Projects</a>
+|| <a href="../../../images/gallery/gallery.html"  >Gallery</a>
+|| <a href="../../lore.html"               >Lore, etc</a>
+]<br>
+</center>
+
+    </td>
+  </tr>
+</table>
+</body></html>
+
+<!-- EOF ------------------------------------------ -->

@@ -1,0 +1,191 @@
+<html><head><title>:: Fusion Industries :: Reading Technical Papers ::</title>
+<meta http-equiv=pragma content=no-cache>
+<META name="description" content="Computer graphics research and development, tutorials, and demos">
+<META name="keywords" content="Game developer, Demos, OpenGL, DirectX, Graphics, Mp3, DOOM III, DOOM 3, GDC, E3, shaders, Cg, HLSL, research">
+<META name="copyright" content="(c)1998-2003 Fusion Industries">
+<style type=text/css>
+<!--
+a:link, a:visited { text-decoration: none }
+a:hover { text-decoration: underline overline }
+body           { font-family: Arial,Helvetica,Sans-Serif; margin-left: 0pt; margin-right: 0pt; margin-top: 0pt; margin-bottom: 0pt; scrollbar-face-color: 727272; scrollbar-shadow-color: #727272; scrollbar-highlight-color: #727272; scrollbar-3dlight-color: #A2A2A2; scrollbar-darkshadow-color: #424242; scrollbar-track-color: #000000; scrollbar-arrow-color: #000000 }input.text     { background-color: #000000; border-bottom: #999999 1px solid; border-left: #999999 1px solid; border-right: #999999 1px solid; border-top: #999999 1px solid; color: #BBBBBB; font-family: tahoma; font-size: 10pt}
+input.smbutton { background-color: #000000; border-bottom: #000000 0px solid; border-left: #000000 0px solid; border-right: #000000 0px solid; border-top: #000000 0px solid; color: #BBBBBB; font-family: tahoma; font-size: 9pt; font-weight: bold}
+-->
+</style>
+</head>
+<body bgcolor=#000000 text=#BBBBBB link=#DDDDDD vlink=#DDDDDD alink=>
+<font face=helvetica, sans-serif, verdana>
+<center>
+
+<table cellpadding=0 cellspacing=0 border=0>
+  <tr>
+    <td colspan=9><a href="../../../../index.html" ><img src="../../../../backimg/Title_Top01.jpg" width=714 height=49 border=0></a></td>
+  </tr>
+  <tr>
+    <td><img src="../../../../backimg/Title_Mid01.jpg" width=99 height=15 border=0></td>
+    <td><a  href="../../../../index.html"                     ><img src="../../../../backimg/Title_Mid02.jpg" width=59 height=15  border=0></a></td>
+    <td><a  href="../../../links.html"                    ><img src="../../../../backimg/Title_Mid03.jpg" width=54 height=15  border=0></a></td>
+    <td><a  href="../../../../archive/"           ><img src="../../../../backimg/Title_Mid04.jpg" width=79 height=15  border=0></a></td>
+    <td><a  href="../../../../downloads/download.html"               ><img src="../../../../backimg/Title_Mid05.jpg" width=108 height=15  border=0></a></td>
+    <td><a  href="../../../projects/projects.html"        ><img src="../../../../backimg/Title_Mid06.jpg" width=91 height=15  border=0></a></td>
+    <td><a  href="../../../images/gallery/gallery.html"   ><img src="../../../../backimg/Title_Mid07.jpg" width=80 height=15  border=0></a></td>
+    <td><a  href="../../lore.html"                ><img src="../../../../backimg/Title_Mid08a.jpg" width=97 height=15 border=0></a></td>
+    <td><img src="../../../../backimg/Title_Mid09.jpg" width=47 height=15 border=0></td>
+  </tr>
+  <tr>
+    <td><img src="../../../../backimg/Title_Lwr01.jpg" width=99 height=17 border=0></td>
+    <td colspan=8></td>
+  </tr>
+</table>
+<br>
+<!-- No header name specified --><br>
+
+<table width="720">
+  <tr>
+    <td align="center">
+
+<!-- Updated Feb 25, 2003 by AD -- removed forms -->
+
+<center>
+<table width="100%">
+  <tr>
+
+    <td align="left" valign="top">
+      Tutorials
+      <ul>
+        <li><a href="../tutorials/fi-matrixmath.html">Matrix Math</a></li>
+        <li><a href="../tutorials/fi-lisp.html">Lisp Tutorial</a></li>
+        <li><a href="../tutorials/fi-fire.html">Fire Tutorial</a></li>
+        
+      </ul>
+    </td>
+
+    
+    <td align="left" valign="top">
+      Articles
+      <ul>
+        <li><a href="fi-software-design.html">Software Design</a></li>
+        <li><a href="fi-reading-papers.html">Reading Technical Papers (NEW)</a></li>
+        <li><a href="fi-faq-cg.html">Cg and HLSL FAQ</a></li>
+      </ul>
+    </td>
+
+    <td align="left" valign="top">
+      Misc
+      <ul>
+        <li><a href="../../misc/words.html">Words</a></li>
+        <li><a href="../../misc/e-i-pi-1-proof.html">Proof: e ^ (i * pi) + 1 = 0</a></li>
+      </ul>
+    </td>
+
+  </tr>
+</table>
+</center>
+
+<p>
+<p>
+      <table cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+          <td>
+            <table cellpadding="0" cellspacing="0" border="0" align="center">
+              <tr>
+                <B><FONT size=4>Reading Technical Papers</FONT></B>&nbsp;
+                <FONT size=-2>[Sunday, August 01st, 2004 - Alex "Calvrak"]</FONT>
+
+              </tr>
+              <tr><td colspan="2"><img src="../../../images/HorzRule.jpg" width=698 height=3 border="0"></td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td>
+          <font face="helvetica, sans-serif, verdana"><br>
+
+<!-------------------------------------------------------------------------->
+
+<!-- Reading Technical Papers -->
+
+When it comes time to select a new project or to do some new research, 
+it's important to find out as much as possible about the subject area. Often 
+times lots of research has already been done and written up as a journal or 
+conference paper ("technical paper"). 
+
+<h4>Why we read papers:</h4>
+<!-- ------------------------------------------ -->
+To see and understand what other research has been done, which is important, 
+more even more important is to understand the advantages and disadvantages 
+of their proposed technique, and whether its worthwhile to implement or do 
+more research extending their solution.
+
+<h4>What To Expect:</h4>
+<!-- ------------------------------------------ -->
+Papers are typically written targeting others in academia or industry, but 
+the reader's knowledge of the material is not necessarily assumed. Papers 
+are usually written with a short summary of previous research, in addition 
+to what the paper proposes to contribute.
+
+Citations are made to other papers to identify the source of material, but 
+also to give a place where the reader can find more information about a 
+given subject.
+
+When I'm research a paper, I'll read it and then try to find all the papers 
+that are referenced and see what those contain.
+
+<h4>What Not To Expect:</h4>
+<!-- ------------------------------------------ -->
+While detailed pseudocode is usually present, complete source code to their 
+entire program is almost never included in the papers. Full source code 
+usually isn't included in the papers not because the authors are trying to 
+protect their work, but rather that it is just their implementation working 
+with their constraints (time, hardware, framework, graphics system, etc), 
+whereas the reader's environment and implementation will be completely 
+different. However, source code and executable programs are sometimes 
+available on the website of the author.
+As the reader, a description of how things work is all that is needed, 
+because exact source code also makes it harder to read and understand what 
+is going on. The most important thing is to understand how and why the 
+technique works, not how every line of code is written.
+
+<h4>Differences Between Papers and the Web</h4>
+<!-- How a Technical or Research paper differs from tutorials on the web -->
+<!-- ------------------------------------------ -->
+Ideally a paper will present new ideas or extend other ideas. There is a 
+generally more formal layout/construction of the paper (abstract, previous 
+work, new work, conclusion, bibliography/resources) and the technique is more 
+formally described or other details referenced elsewhere. Really, with some 
+formatting, any research or experimentation that you're working on can 
+become a paper. A large factor is how you view and document your work.
+
+<h4>More Information</h4>
+<!-- ------------------------------------------ -->
+<h5>For examples of excellent technical and research papers:</h5>
+<ul>
+  <li><a href="https://www.debevec.org">debevec.org</a>: Excellent work in the area of computer vision, reconstruction, high dynamic range images, and much more.</li>
+  <li><a href="https://web.archive.org/web/20040630085224/http://www.cs.brown.edu/~tor/sig2002.html">Siggraph 2002</a>: The best graphics papers are published at this annual conference. Siggraph 2004 is a week away as of this writing.</li>
+  <li><a href="https://www.google.com">Google</a>: When you want everything you can get on any topic. Try keywords "siggraph", "cvpr", "eurographics".</li>
+</ul>
+
+
+</font>
+        </td>
+        </tr>
+
+      </table>
+
+<center>
+<img  src= "../../../images/HorzRule.jpg" width=698 height=3><br><br>
+[  <a href="../../../../index.html"                    >News</a>
+|| <a href="../../../links.html"                   >Links</a>
+|| <a href="../../../../archive/"          >Archives</a>
+|| <a href="../../../../downloads/download.html"              >Downloads</a>
+|| <a href="../../../projects/projects.html"       >Projects</a>
+|| <a href="../../../images/gallery/gallery.html"  >Gallery</a>
+|| <a href="../../lore.html"               >Lore, etc</a>
+]<br>
+</center>
+
+    </td>
+  </tr>
+</table>
+</body></html>
+
+<!-- EOF ------------------------------------------ -->

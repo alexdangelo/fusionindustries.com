@@ -1,0 +1,25 @@
+body            { font-family: Arial,Helvetica,Sans-Serif; color: #a2a2a2; font-size: 10pt; margin-left: 0pt; margin-right: 0pt; margin-top: 0pt; margin-bottom: 0pt; scrollbar-face-color: 727272; scrollbar-shadow-color: #727272; scrollbar-highlight-color: #727272; scrollbar-3dlight-color: #A2A2A2; scrollbar-darkshadow-color: #424242; scrollbar-track-color: #000000; scrollbar-arrow-color: #000000 }
+p               { font-family: Arial,Helvetica,Sans-Serif; color: #aaaaaa; font-size: 10pt; }
+span            { font-family: Arial,Helvetica,Sans-Serif; font-size: 10pt; }
+blockquote      { font-family: Arial,Helvetica,Sans-Serif; color: #aaaaaa; font-size: 10pt; }
+cite            { font-family: Arial,Helvetica,Sans-Serif; color: #aaaaaa; font-weight: bold; font-style: normal ; font-size: 10pt; }
+em              { font-family: Arial,Helvetica,Sans-Serif; color: #aaaaaa; font-weight: bold; font-style: normal ; font-size: 10pt; }
+b               { font-family: Arial,Helvetica,Sans-Serif; font-weight: bold; font-style: normal; }
+small           { font-family: Arial,Helvetica,Sans-Serif; font-size: 8pt; font-weight: normal; font-style: normal; }
+li              { font-family: Arial,Helvetica,Sans-Serif; color: #aaaaaa; font-size: 10pt; line-height: 110% }
+br              { line-height: 100% }
+  
+a:link          { font-family: Arial,Helvetica,Sans-Serif; color: #727272; font-weight: bold; text-decoration: none }
+a:visited       { font-family: Arial,Helvetica,Sans-Serif; color: #727272; font-weight: bold; text-decoration: none }
+a:active        { font-family: Arial,Helvetica,Sans-Serif; color: #828282; font-weight: bold; text-decoration: none }
+a:hover         { font-family: Arial,Helvetica,Sans-Serif; color: #828282; font-weight: bold; text-decoration: underline overline }
+
+a.popup:link    { font-family: Arial,Helvetica,Sans-Serif; color: #727272 }
+a.popup:visited { font-family: Arial,Helvetica,Sans-Serif; color: #727272 }
+a.popup:active  { font-family: Arial,Helvetica,Sans-Serif; color: #828282 }
+a.popup:hover   { font-family: Arial,Helvetica,Sans-Serif; color: #828282 }
+
+a.tiny:link     { font-family: Arial,Helvetica,Sans-Serif; color: #727272; font-weight: normal; font-size: 8pt }
+a.tiny:visited  { font-family: Arial,Helvetica,Sans-Serif; color: #727272; font-weight: normal; font-size: 8pt }
+a.tiny:active   { font-family: Arial,Helvetica,Sans-Serif; color: #828282; font-weight: normal; font-size: 8pt }
+a.tiny:hover    { font-family: Arial,Helvetica,Sans-Serif; color: #828282; font-weight: normal; font-size: 8pt }

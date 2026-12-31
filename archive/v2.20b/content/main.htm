@@ -1,0 +1,476 @@
+<html><head><title>FI.Main</title>
+
+<meta http-equiv="pragma" content="no-cache">
+
+<style type="text/css">
+<!--
+a:link, a:visited { text-decoration: none }
+a:hover { text-decoration: underline overline }
+
+#p999 { align: center; }
+#s999 { font: 5px Verdana, sans-serif; }
+-->
+</style>
+
+</head>
+
+<script language="JavaScript">
+function calibrate() { msg=window.open("calibrate.htm","_blank","toolbar=no,width=520,height=180,location=no,directories=no,status=no,scrollbars=no,resize=yes,menubar=no"); }
+function joinFI()    { msg=window.open("joinFI.htm",   "_blank","toolbar=no,width=520,height=300,location=no,directories=no,status=no,scrollbars=yes,resize=no,menubar=no"); }
+</script>
+
+<body background="images/backg1.jpg" bgcolor="#000000" text="#aaaaaa" link="#727272" vlink="#626262" alink="#000000">
+<font face="helvetica, sans-serif, verdana">
+
+<br>
+
+<center>
+  <img src="images/header.gif" border="0">
+</center>
+
+<br>
+
+<center>
+
+<b>
+<a href="projects/tshirts/tshirts.htm" target="main" onMouseOver="window.status='Check out our cool looking shirts!' ;return true">
+  FI T-Shirts</a>
+<br>
+<!-- Yes these are REALLY crappy hacks... any better ideas are welcome -->
+<a href="audio/none.htm" target="audio" onClick="joinFI()">
+  Want to join us?</a>
+
+<br><br>
+!!! NEW SITE SOON !!!</b>
+<br><br>
+
+<SCRIPT language=JavaScript>
+<!--
+d1=new Date();
+var d2=new Date("Jan 1,10000");
+dif=d2.getTime() - d1.getTime();
+document.write(Math.floor(dif/86400000)+1);
+document.write(" Programming Days until 10,000");0
+// End JavaScript -->
+</SCRIPT>
+
+<br><br>
+
+<!-- New Subject Header: 12.31.99 (Calvrak/Dominus)-->
+
+<table background="images/backg2.jpg" width="98%" cellpadding="10" cellspacing="0" border="0">
+  <tr>
+    <td>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+          <td align="left" width="50%"><font color="#aaaaaa"><b>
+
+            12.31.99 - Happy 1900!
+
+          </b></font></td>
+          <td align="right" width="50%"><font color="#aaaaaa"><b>
+
+            Calvrak / Dominus
+
+          </b></font></td>
+        </tr>
+      </table>
+      <hr  border="0">
+    Happy New Year everyone!
+    </td>
+  </tr>
+</table><br>
+
+<!-- New Subject Header: 12.12.99 (Dominus)-->
+
+<table background="images/backg2.jpg" width="98%" cellpadding="10" cellspacing="0" border="0">
+  <tr>
+    <td>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+          <td align="left" width="50%"><font color="#aaaaaa"><b>
+
+            12.12.99 - Notes
+
+          </b></font></td>
+          <td align="right" width="50%"><font color="#aaaaaa"><b>
+
+            Dominus
+
+          </b></font></td>
+        </tr>
+      </table>
+      <hr  border="0">
+
+      <ul>
+      <li>Spark - Development continues... it's starting to get really exciting, and that is unfortunately all I can say for now.</li>
+      <li>Quake III Arena - Yeah it's out, but I'm sure you all know that. Go buy it.</li>
+      </ul>
+
+    </td>
+  </tr>
+</table><br>
+
+<!-- New Subject Header: 11.16.99 (Dominus)-->
+
+<table background="images/backg2.jpg" width="98%" cellpadding="10" cellspacing="0" border="0">
+  <tr>
+    <td>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+          <td align="left" width="50%"><font color="#aaaaaa"><b>
+
+            11.16.99 - Q3demoTEST
+
+          </b></font></td>
+          <td align="right" width="50%"><font color="#aaaaaa"><b>
+
+            Dominus
+
+          </b></font></td>
+        </tr>
+      </table>
+      <hr  border="0">
+
+      As I'm sure everyone knows the Q3demoTEST is out (get it here). Now about the console, I'm *NOT* going to update the whole list. why? A very good reson. The q3a console is so easy to use now that there is hardly a need to have giant console listings...
+
+      <br><br>
+
+      For example go to the console and type 'cg_' and hit TAB, you'll see a listing of all of the console commands starting with cg_ (use pageup and pagedown to scroll). Obviously the more you type the shorter the list will be until it will either auto complete what you want or (if you miss typed) nothing will show up. The cvar and command names are all pretty self explanitory and if you don't understand something you probably shouldn't screw with it anyway (go learn about whatever it is then come back and decide if you need to mess with it). I'll be posting my config up here (now only 7 files due to some improvements in the naming system) so you can see where things generally fit in. Scripts are different, and I've got quite a few in my config... you are welcome to check them out.
+
+      <br><br>
+
+      Somethings that are important to note:
+      <ul>
+      <li>For a list of commands and cvars try: cmdlist and cvarlist.</li>
+      <li>TAB does auto complete and cmd/cvar lists.</li>
+      <li><b><i>ALL</i></b> commands are now pre-seeded by a slash (forward or backward), damn useful when you want to send someone a command and are messaging through the console...</li>
+      <li>Colored TEXT (not just names anymore) is in the format ^# (where # is a number 0 - 7). Color can be used in messages, names, etc, and viewed everywhere (menus, crosshair, etc) with one exception... no black in names :(</li>
+      <li>A few console commands have new names, most importantly:
+        <ul>
+        <li>cg_gun => cg_drawgun</li>
+        <li>fov => cg_fov</li>
+        <li>etc... they're easy to find.</li>
+        </ul>
+      </li>
+      </ul>
+
+      Grab my config <!-- a href="../down/DomCnf10.zip"-->here<!--/a--> (soon).  It changes very often and I might have missed a few things in terms of updating, but it's a REALLY good example and I'll update it when I find what I forgot.
+
+      <br><br>
+
+      <b><i>Note:</b></i> fyi, as of the time I wrote this I.Am/Q3A has *NOT* fully updated their listing no one I know of has updated fully. Even if they say they have I went and looked at it and there are a lot of things which are out of date.
+
+    </td>
+  </tr>
+</table><br>
+
+<!-- New Subject Header: 11.13.99 (Dominus)-->
+
+<table background="images/backg2.jpg" width="98%" cellpadding="10" cellspacing="0" border="0">
+  <tr>
+    <td>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+          <td align="left" width="50%"><font color="#aaaaaa"><b>
+
+            11.13.99 - FusionIndustries.com!!!
+
+          </b></font></td>
+          <td align="right" width="50%"><font color="#aaaaaa"><b>
+
+            Dominus
+
+          </b></font></td>
+        </tr>
+      </table>
+      <hr  border="0">
+
+      Finally! We have obtained <a href="../index.html">FusionIndustries.com</a> ... In case you didn't know, about 2 or 3 months before we went to register FusionIndustries.com someone else jumped in front of us and grabbed it... which is why we had been using FusionIndustries.net & .org. However, just recently, for some reason we don't know, it became available again! So we grabbed it!
+
+      <br><br>
+
+      <center>WHOOOOHOOOO!!!</center>
+
+    </td>
+  </tr>
+</table><br>
+
+<!-- New Subject Header: 11.07.99 (Calvrak/Dominus)-->
+
+<table background="images/backg2.jpg" width="98%" cellpadding="10" cellspacing="0" border="0">
+  <tr>
+    <td>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+          <td align="left" width="50%"><font color="#aaaaaa"><b>
+
+            11.07.99 - XGDC Report (finally)
+
+          </b></font></td>
+          <td align="right" width="50%"><font color="#aaaaaa"><b>
+
+            Calvrak/Dominus
+
+          </b></font></td>
+        </tr>
+      </table>
+      <hr  border="0">
+      First of all XGDC was awesome! The topics were very interesting, ranging from lighting techniques to evolutionary learning algorithms. IOHO the best talk we heard was given by Reichart Von Wolfsheild (hi!). He covered porting, from PCs, consoles, or even the Altair ;)) as well as general game development (This guy was just packed full of knowledge!).
+
+      <br><br>
+
+      Aside from learning new techniques and checking out what people in the gaming world are up to one of the main reasons to go to something like this is to make contacts. We talked to people from Miller Freeman (they run Game Developer -Magazine-, GDC, and Gamasutra.com). As well as a  couple of developers from Mathengine (the physics engine we're planning on using in Spark), "Houston" from Beat-Down, and many others!
+
+      <br><br>
+
+      In case you don't know it Andre recently released a new book, "Tricks of the Windows Game Programming Gurus." What a great time to get it, as we could even get it signed! We went to Computer Literacy (a computer book store who runs fatbrain.com) on Saturday, and they had just closed... damn. So the next morning we arrived back at Computer Literacy 15 minutes before it opened. We drooled over the massive selection, and waited impatiently to get in. We both bought copies of "The OpenGL 1.2 Programming Guide" (the orange book) and "Tricks of the Windows...". Not cheap... but well worth it.
+
+      <br><br>
+
+      Did you know that it's impossible to find Jolt in Santa Clara on the weekends? We spent almost two hours driving around Sunday morning going to every quickie mart and store we could find and no one carried it! If anyone can tell us where to find it in Santa Clara, e-mail Calvrak now!
+    </td>
+  </tr>
+</table><br>
+
+<!-- New Subject Header: 10.03.99 (Ryan / Dominus)-->
+
+<table background="images/backg2.jpg" width="98%" cellpadding="10" cellspacing="0" border="0">
+  <tr>
+    <td>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+          <td align="left" width="50%"><font color="#aaaaaa"><b>
+
+            10.03.99 - XGDC
+
+          </b></font></td>
+          <td align="right" width="50%"><font color="#aaaaaa"><b>
+
+            Dominus
+
+          </b></font></td>
+        </tr>
+      </table>
+      <hr  border="0">
+      Calvrak and I just returned from the XGDC, it was lots of fun! Of course I only got about 4 hours of sleep all weekend, doh. Look for a write-up about what happened at the XGDC and more info on spark soon!<br>
+    </td>
+  </tr>
+</table><br>
+
+<!-- New Subject Header: 09.12.99 (Dominus)-->
+
+<table background="images/backg2.jpg" width="98%" cellpadding="10" cellspacing="0" border="0">
+  <tr>
+    <td>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+          <td align="left" width="50%"><font color="#aaaaaa"><b>
+
+            09.12.99 - I don't sleep much...
+
+          </b></font></td>
+          <td align="right" width="50%"><font color="#aaaaaa"><b>
+
+            Dominus
+
+          </b></font></td>
+        </tr>
+      </table>
+      <hr  border="0">
+
+      Ummm... ok, as of a long time ago (a few weeks or something) it was made pretty clear (by id) that the next Q3Test wont be the demo, arg. So, I will do an update one the console list _soon_ (meaning I'm not waiting for the demo anymore). Soon is relative and as always I'm a busy person so... uh... whenever I get around to it. I'll be adding some other cool stuff that I've implemented in my config (vstr stuff).  So, that should be cool for those of you into that. My current config is 4 files long, if you don't include the calling config and names.  Why? Cuz at one point Q3A actually give me an error because the second file in my older config exceeded the max file length. So I had to split it up into chunks.  Also there are about 6 (or so) name files, which is a work around. Since you can't have colored names in a vstr, so what to do? Call another config that is one line long, or more, but you get the point. Hence my config ends up at around 15 files long (including everything) :)
+
+      <hr width="75%">
+
+      I'm (finally) doing some coding in assembly... and I must say Win32 in Asm is really cool.  Who knows, I might even release something for you all to play with :) Wouldn't that be fun??? ummm... yeah... course it would.
+
+      <hr width="75%">
+
+      Oh, and the clan (TALON - [TLN]) I'm in has converted to Q3A, which is obviously good for me. Since I didn't even install Quake2 last time I reformatted, making it hard to play with them :)
+
+      <br>
+    </td>
+  </tr>
+</table><br>
+
+<!-- New Subject Header: 08.14.99 (Dominus)-->
+
+<table background="images/backg2.jpg" width="98%" cellpadding="10" cellspacing="0" border="0">
+  <tr>
+    <td>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+          <td align="left" width="50%"><font color="#aaaaaa"><b>
+
+            08.14.99 - Quake3: Arena
+
+          </b></font></td>
+          <td align="right" width="50%"><font color="#aaaaaa"><b>
+
+            Dominus
+
+          </b></font></td>
+        </tr>
+      </table>
+      <hr  border="0">
+
+      In case you haven't heard there will (probably) be no more Q3Tests released. The next release will be the demo and shortly after that the retail release.  So, seeing as some of the syntax keeps changing I'm not going to do any more updates on the console listing till the final release so that I don't need to keep going back and changing things. When the final does come out I'll be doing a large update.
+
+      <br>
+    </td>
+  </tr>
+</table><br>
+
+<!-- New Subject Header: 08.13.99 (FI - Staff)-->
+
+<table background="images/backg2.jpg" width="98%" cellpadding="10" cellspacing="0" border="0">
+  <tr>
+    <td>
+      <table width="100%" cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+          <td align="left" width="50%"><font color="#aaaaaa"><b>
+
+            08.13.99 - We're Selling T-Shirts!!!
+
+          </b></font></td>
+          <td align="right" width="50%"><font color="#aaaaaa"><b>
+
+            FI - Staff
+
+          </b></font></td>
+        </tr>
+      </table>
+      <hr  border="0">
+
+      <center><b>Announcing: Fusion Industries T-Shirts!!!</b></center><br>
+      <!-- Why? because we love us! -->
+      That's right we're making T-Shirts for ourselves, and YES! You too can have one! We're currently taking preorders and this is most likely going to be  one time shoot so make sure you let us know within the next few weeks. They price is going to be $12.50 (+ shipping). Because this is a one time deal we're not putting up an order form so if you're interested in owing one (or more) or just have questions click here and let us know.<br><br>
+      <center>Thanks For Your Support!!!</center><br>
+
+      <center>
+        <!-- img src="images/t_shirt.gif" -->
+        <h2><b><a href="projects/tshirts/tshirts.htm" target="main" onMouseOver="window.status='Check out our cool looking shirts!' ;return true">
+        Click here for a picture of the shirts!<br>
+        </b></a></h2>
+      </center>
+
+      <!-- br -->
+    </td>
+  </tr>
+</table><br>
+
+<!-- ARCHIVE -->
+
+<table background="images/backg2.jpg" width="98%" cellpadding="10" cellspacing="0" border="0" align="center">
+  <tr>
+    <td>
+      <table align="center">
+        <tr>
+          <td width="20%"><hr></td>
+
+          <td>
+            <b><a href="arch/arch.htm" target="main" onMouseOver="window.status='GoTo: News Archives' ;return true">
+            News Archives</a></b>
+          </td>
+
+          <td width="20%"><hr></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table><br>
+
+<!-- New Subject Header: SITE INFO -->
+
+<table background="images/backg2.jpg" width="98%" cellpadding="10" cellspacing="0" border="0" align="center">
+  <tr>
+    <td>
+      <table align="center">
+        <tr>
+          <td width="20%"><hr></td>
+
+          <td>
+            <b>Site Info</b>
+          </td>
+
+          <td width="20%"><hr></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+  <tr>
+    <td valign="middle" align="center">
+      <table>
+        <tr>
+          <td align="center" width="20%">
+              Sound provided by: <br>
+              <a href="https://www.modplug.com/" target="_blank" onMouseOver="window.status='Get Modplug Player NOW!!!' ;return true" border="0">
+              <img src="images/plugs/modplug.gif"></a><br>
+              Get ModPlug Player!!!
+          </td>
+          <td align="center" width="60%">
+            <nobr>
+              <img src="images/plugs/notepad.gif">
+            </nobr>
+            <br>
+            <nobr>
+              <a href="https://web.archive.org/web/19981202205421/http://www.kevinmitnick.com/home.html" target="_blank" onMouseOver="window.status='FREE KEVIN MITNICK!!!' ;return true"><img src="images/plugs/freekev.jpg" border="0"></a>
+            </nobr>
+            <br>
+            <nobr>
+              <a href="https://www.microsoft.com/" target="_blank" onMouseOver="window.status='Get Internet Explorer' ;return true"><img src="images/plugs/ie4.gif" border="0"></a>
+              <a href="https://web.archive.org/web/20040101202633/http://www.netscape.com:80/" target="_blank" onMouseOver="window.status='Get Netscape Navigator' ;return true"><img src="images/plugs/netscape.gif" border="0"></a>
+            </nobr>
+          </td>
+          <td align="center" width="20%">
+            Site Design<br>and Code by:<br>
+            
+            Dominus<br>
+            Counter by:<br>
+            
+            FastCounter.
+          </td>
+        </tr>
+      </table>
+      <hr>
+      <!-- Yes this is a REALLY crappy hack... any better ideas are welcome -->
+      <a href="audio/none.htm" target="audio" onClick="calibrate()">Click here to calibrate your monitor!</a>
+      <hr>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <font size="2">
+        I'm assuming everyone one that comes here is not using something stupid like WebTV... and is probably a "power user" or better... MEANING if something sucks, it's your own fault. I've tested this site with many of the newer browsers and it works fine.  Also I expect 1024x768x32 or higher, obviously it'll be fine if you can't do that, but hey... it's better, trust me. Go spend some money and get a real system.
+        <br>
+        Legal shiznat: Fusion Industries, or any member there in, is not responsible for damage of any kind that happens to you or any computer that in some way does something that you believe we caused as a result of running software and/or implimenting something based in part or in full from information on this site. That doesn't mean we're trying to break you're computer, we just need to cover our asses.Why would we waste our time to put you through misery?  Oh... that's right, it's fun... j/k *eg*
+      </font>
+    </td>
+  </tr>
+  <tr>
+    <td>
+    <hr>
+      <center>
+        <font size="2">
+          <script language="JavaScript">
+      <!--
+today = new Date()
+browser=navigator.appName;
+version=navigator.appVersion;
+
+document.writeln("Accessed: ",today.getMonth()+1,"/",today.getDate(),"/",today.getYear()," @ ",today.getHours(),":",today.getMinutes(),":",today.getSeconds()," ");
+document.writeln("With: "+browser+" "+version);
+      //-->
+          </script>
+        </font>
+      </center>
+
+    <hr border="0">
+    <center><a href="pi.htm" target="_top"><img src="images/pi.gif" border="0"></a></center>
+    </td>
+  </tr>
+</table>
+</center>
+</font>
+</body></html>

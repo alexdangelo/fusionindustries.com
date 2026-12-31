@@ -1,0 +1,41 @@
+/* The player on the Demos page: a screen with a play ring over the picture, and a
+   bar of controls joined to its bottom edge. The rest of the page is the 2005 site's own markup. */
+.screen { position: relative; width: 640px; max-width: 100%; aspect-ratio: 4 / 3; border: 1px solid #BBBBBB; background: #000; margin: 0 auto; overflow: hidden; box-sizing: content-box; }
+.screen .poster, .screen canvas { position: absolute; left: 0; top: 0; width: 100%; height: 100%; image-rendering: pixelated; }
+.screen canvas { visibility: hidden; outline: none; }
+[data-state="running"] .screen canvas { visibility: visible; }
+[data-state="running"] .screen .poster, [data-state="running"] .screen .run { visibility: hidden; }
+.screen:fullscreen { display: grid; place-items: center; border: 0; width: auto; max-width: none; aspect-ratio: auto; }
+.screen:fullscreen canvas { position: static; width: min(100vw, 133.333vh); height: min(100vh, 75vw); }
+.status { color: #DDDDDD; font-size: 9pt; margin: 2px 0 0; }
+
+/* Start: the whole picture is the button. */
+.run { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; padding: 0; border: 0; background: rgba(0,0,0,.3); font-size: 0; color: transparent; cursor: pointer; }
+.run[hidden] { display: none; }
+.run:hover { background: rgba(0,0,0,.12); }
+.run::before { content: ""; position: absolute; left: 50%; top: 50%; width: 120px; height: 120px; margin: -74px 0 0 -60px; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27120%27%20height%3D%27120%27%20viewBox%3D%270%200%20120%20120%27%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2755%27%20fill%3D%27rgba%280%2C0%2C0%2C.5%29%27%20stroke%3D%27%23DDDDDD%27%20stroke-width%3D%274%27/%3E%3Cpath%20d%3D%27M47%2034v52l42-26z%27%20fill%3D%27%23DDDDDD%27/%3E%3C/svg%3E") no-repeat; }
+.run:hover::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%27120%27%20height%3D%27120%27%20viewBox%3D%270%200%20120%20120%27%3E%3Ccircle%20cx%3D%2760%27%20cy%3D%2760%27%20r%3D%2755%27%20fill%3D%27rgba%280%2C0%2C0%2C.5%29%27%20stroke%3D%27%23ffffff%27%20stroke-width%3D%274%27/%3E%3Cpath%20d%3D%27M47%2034v52l42-26z%27%20fill%3D%27%23ffffff%27/%3E%3C/svg%3E"); }
+.run::after { content: "Run in your browser"; position: absolute; left: 0; right: 0; top: calc(50% + 58px); font: bold 11pt tahoma, Arial, sans-serif; color: #DDDDDD; text-shadow: 0 1px 3px #000; }
+.run:disabled { cursor: progress; background: rgba(0,0,0,.6); }
+.run:disabled::before { display: none; }
+.run:disabled::after { content: "Loading\2026"; top: 46%; font-size: 14pt; }
+.run:focus-visible, .controls button:focus-visible { outline: 2px solid #fff; outline-offset: -2px; }
+
+/* The bar of controls. */
+.controls { width: 642px; max-width: 100%; height: 34px; margin: 0 auto; padding: 0 6px; box-sizing: border-box; display: flex; align-items: center;
+  background: linear-gradient(#4c4c4c, #262626); border: 1px solid #727272; border-top: 0; }
+.controls button { background: none; border: 0; margin: 0; padding: 4px 8px; color: #DDDDDD; font: bold 9pt tahoma, Arial, sans-serif; cursor: pointer; white-space: nowrap; }
+.controls button:hover { color: #fff; }
+.controls button::before { content: ""; display: inline-block; width: 16px; height: 16px; margin-right: 6px; vertical-align: -3px; background-repeat: no-repeat; background-position: center; }
+.controls .start::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2716%27%20height%3D%2716%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20d%3D%27M3%201v14l11-7z%27%20fill%3D%27%23DDDDDD%27/%3E%3C/svg%3E"); }
+.controls .stop::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2716%27%20height%3D%2716%27%20viewBox%3D%270%200%2016%2016%27%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%2710%27%20height%3D%2710%27%20fill%3D%27%23DDDDDD%27/%3E%3C/svg%3E"); }
+.controls .mute::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2716%27%20height%3D%2716%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20d%3D%27M1%206h3l4-4v12l-4-4H1z%27%20fill%3D%27%23DDDDDD%27/%3E%3Cpath%20d%3D%27M10.5%205a4%204%200%20010%206M12.5%203a7%207%200%20010%2010%27%20stroke%3D%27%23DDDDDD%27%20stroke-width%3D%271.4%27%20fill%3D%27none%27/%3E%3C/svg%3E"); }
+[data-muted] .controls .mute::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2716%27%20height%3D%2716%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20d%3D%27M1%206h3l4-4v12l-4-4H1z%27%20fill%3D%27%23DDDDDD%27/%3E%3Cpath%20d%3D%27M10.5%205.5l5%205m0-5l-5%205%27%20stroke%3D%27%23DDDDDD%27%20stroke-width%3D%271.6%27/%3E%3C/svg%3E"); }
+.controls .full::before { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20width%3D%2716%27%20height%3D%2716%27%20viewBox%3D%270%200%2016%2016%27%3E%3Cpath%20d%3D%27M1%206V1h5M10%201h5v5M15%2010v5h-5M6%2015H1v-5%27%20stroke%3D%27%23DDDDDD%27%20stroke-width%3D%272%27%20fill%3D%27none%27/%3E%3C/svg%3E"); }
+.controls .full { margin-left: auto; }
+.controls [hidden] { display: none; }
+.controls [data-key]::before { display: none; }
+.controls [data-key] { border: 1px solid #727272; padding: 2px 7px; margin-left: 6px; font-weight: normal; }
+.player:not([data-state="running"]) .stop, .player:not([data-state="running"]) [data-key] { display: none; }
+[data-state="running"] .start { display: none; }
+[data-state="loading"] .start { opacity: .5; cursor: progress; }

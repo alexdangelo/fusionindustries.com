@@ -1,0 +1,191 @@
+This log was created to keep track of the changes that are made to the Fusion Industries Site.
+Any noteworthy changes made should be noted here.
+
+--------------------------------------------
+
+Syntax for log updates:
+
+Date Month ##, #### @ ##:## (changes by...)
+-Comments
+	+note Changes made
+
+	!FILE DELETED
+
+--------------------------------------------
+***
+*** Updating this is a pain if you're only making minor changes... so don't do it, unless you really feel the need <g>.
+*** However, do up date this if it's a big change... what is big??? if you add a new page to the site, or add something that can be downloaded.
+*** I just see no reason having 100 entries saying: updated main.htm... there's no point.
+***
+Nov  09, 1998 @ 12:30 am(Calvrak)
+	+changed codenewz.htm to codenews.htm; deleted codenewz.htm
+
+Nov  02, 1998 @ 9:30 pm (Calvrak)
+	+added codearch01.htm to /arch
+	+temporarily changed codenews.htm to codenewz.htm due to permissions error
+
+Oct  20, 1998 @ 10:30 pm (Calvrak)
+	!deleted fusionchem.zip, snow0002.zip from /down
+
+Sept 26, 1998 @  9:30 pm (Calvrak)
+	+Updated main.htm -- added ResFest report and Hornet closing
+
+Sept 17, 1998 @  4:45 pm (Calvrak)
+	+Updated main.htm -- added Talon lan party report
+	+Updated codenews.htm
+
+Sept 06, 1998 @ 10:15 pm (Dominus)
+	+Updated main.htm
+
+August 30, 1998 @ 2:30 pm (Dominus)
+	+Updated main.htm
+
+August 26, 1998 @ 8:00 pm (Calvrak)
+-Wow! I spent a couple of hours updating the page! That's too much time.
+	+Added content/gallery/icecon.htm -- the iCECon photos
+	+Updated bar.htm -- added iCECon photo link
+	+Updated side.htm -- added link to an anti-divx page
+	+Updated codenews.htm -- review of Ricochet modem
+	+Updated main.htm
+
+Aug 16, 1998 @ 2:00 pm (Dominus)
+-Well we had 61 visitors last week... it's looking good...
+	+Updated the gallery... added three pics... oooo...
+	+Added the anti-divx thing, but i forgot the site it was linked 
+		to so if you know tell me... or link it yourself...
+	+Fixed some code...
+
+Aug 15, 1998 @ 10:00 pm (Calvrak)
+	+Updated codenews.htm
+
+Aug 10, 1998 @ 10:30 pm (Calvrak)
+-iCECon photos will be up as soon as I finish up the roll in my camera
+-The "SB98 Gfx Winner" javascript works fine in Netscape 3, but it
+	gives me an error in IE4. I also checked the news archives and
+	I got the same results.
+-I finally advertised the animation contest on several newsgroups
+	+Updated codenews.htm
+	+Updated main.htm
+
+July 29, 1998 @ 3:43 pm (Dominus)
+	+Added ICQ numbers and a link to the contest section on the side bar.
+	+Gave a brief iCE Con report... more to be added there once pictures are developed.
+	+Added another mod... and found out s3m's don't work.
+
+July 28-29, 1998 @ 12:57 pm (Dominus)
+-Sorry about the two logs... it was not intentional... it's been fixed.
+	+Archives added
+	+fake jukebox like thing added...
+	+modified the side menu bar...
+
+July 21-22, 1998 @ 10:50 pm (Dominus)
+	+The FI animation contest added, still more needs to be but the basics are up.
+
+July 20, 1998 @ 10:56 pm (Calvrak)
+-Nice to see your name in the changes log <g>
+-There are two changes.log! You might want to take a look and merge them, Dominus, unless
+	it is intentional to have two logs...
+-I just realized there was a log of who visits our site...yea! 
+-I'm wondering if the date below should be the 15th....
+	+Updated download.htm -- added screen shots of fi_intro.zip; I figured that might
+		be nice :)
+	+Updated codenews.htm
+	+Updated main.htm
+	+added fi_intro_xxxxxx_small.jpg (3) to the /content directory
+
+July 20, 1998 @ 01:26 am (Dominus)
+-FINALLY A COUNTER, a fast one at that...
+	+Added a counter to the Side menu.
+
+July 15, 1998 @ 04:45 pm (Dominus)
+-Wow, i'm here again at 4:45... what's the possibility for that???  j/k
+	+One quick fix, i noticed that the java script was not moved with the SB graphic (on the downloads page)...
+		that made it kinda hard to open, so i moved it over.
+
+July 12, 1998 @ 04:45 pm (Dominus)
+-These changes seemed like they needed to be made...
+	+Added the FI graphic to the downloads page.
+	+Slightly changed the format of the log file (added time of change, to help avoid data collision)
+	+Reworded some stuff that was added the past few days.
+
+July 12, 1998 (Calvrak)
+	+ADDED download.htm to /content -- contains links to releases
+	+updated main.htm
+	+updated side.htm -- added "Download" link
+
+July 11, 1998 (Calvrak)
+	+updated main.htm -- added lan party report
+	+updated codenews.htm
+	+added fi_sleep.zip to /down directory
+
+July 10, 1998 (Calvrak)
+	+updated main.htm
+	+finally uploaded and made link to eclipse sim
+
+July  9, 1998 (Calvrak)
+	+updated main.htm
+
+June 29, 1998 (Calvrak)
+	+updated codenews.htm, main.htm
+	+added a quick links section to main.htm for quick access to our releases. 
+
+June 23, 1998 (Calvrak)
+	+updated main.htm, codenews.htm
+	+added links in links.htm
+
+June 7, 1998 (Calvrak)
+-The Tutorial link in side.htm should point to an intro page or something instead of going
+	straight to firetut.htm, the fire tutorial page.
+-I haven't checked the pages with IE4, so there may be a bunch of bugs that I haven't
+	seen yet. I'll be able to check them with IE4 this Tuesday.	
+-I hope to be able to put up 1 tutorial a month...we'll see how it goes
+	+Updated side.htm -- added link to Tutorials section
+	+Updated main.htm, codenews.htm -- just posted the current news.
+	+Updated tracking.htm -- put in a link and plug for Kosmic
+	+Uploaded fi_fire.zip and fi_fire.c to /down for use in firetut.htm
+	
+	!Tried to delete coding.htm because it was supposed to be deleted
+	already, but it won't go. I can't set the permissions for it
+	either. I guess I'll actually have to manually ftp and do a
+	chmod so I can delete it. 
+	
+June 1, 1998 (Calvrak)
+	+Corrected spelling in disclaimer in main.htm
+
+May 31, 1998 (Dominus)
+-Almost Midnight, trying to do this before the 1st...
+-Your reform did overwrite mine... so i merged them, i think both are our change are now present.
+	+Changed format of all of the tables, except those in the a couple of areas where it made
+		more sense to leave them alone.
+
+	!DELETED FORM.HTM, a stupid file with no reason to live.  This is NOT the main FI info page.
+
+May 31, 1998 (Calvrak)
+	+Reformatted codenews.htm so it doesn't require a horizontal scrollbar to view. This
+		error was due to using the <pre> tag. Initially after reformatting the page
+		I used Netscape 3.04 to look at it and it looked fine, but then I tried IE4 
+		just to be sure, and I found a whole bunch of things that needed to be fixed. 
+		The moral: look at the page with both browsers before posting it.
+
+May 31, 1998 (Dominus)
+-Hope our edits don't overlap since we did this on the same day...
+	+Fixed error in site pusher, www.tpi.net/~ryan/index.html
+	+Updated all of the index.html pages, they now all point to fusions new domain.
+	+Edited codenews.htm, found a ton of errors... 
+		don't know if they where mine, but thier fixed now
+	+pusher directory added, these are the refresh documents still on the tpi server.
+		the only reason i've put them here is so the my commpare directory wouldn't 
+		find a missmatch.  If you whish to edit it feel free, and if you want it posted 
+		on tpi, let me know.
+	
+	!DELELTED CODING.HTM, because codenews.htm has taken it's place and it's no longer 
+		needed.  Let me know if there is a problem with that, it's on my hard drive 
+		and can be replaced if needed.
+
+May 31, 1998 (Calvrak)
+	+Updated the news on main.htm to tell everyone that the Coding News
+		page exists.
+
+May 27, 1998 (Calvrak)
+	+Pointed the "Code" link in side.htm to codenews.htm (coding news)
+

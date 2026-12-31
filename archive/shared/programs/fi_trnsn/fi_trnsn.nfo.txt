@@ -1,0 +1,25 @@
+﻿                    Transitions  04/03/1999
+         ___________           .__
+   φ     \_   _____/_ __  _____|__| ____   ____       A
+          |    __)|  |  \/  ___/  |/  _ \ /    \      h
+   Tm.    |     \ |  |  /\___ \|  (  <_> )   |  \     !
+          \___  / |____//____  >__|\____/|___|  /     d
+              \/             \/               \/      f
+.___            .___              __         .__      2
+|   | ____    __| _/_ __  _______/  |________|__| ____   ______
+|   |/    \  / __ |  |  \/  ___/\   __\_  __ \  |/ __ \ /  ___/
+|   |   |  \/ /_/ |  |  /\___ \  |  |  |  | \/  \  ___/ \___ \
+|___|___|  /\____ |____//____  > |__|  |__|  |__|\___  >____  >
+         \/      \/          \/                      \/     \/
+
+                        Code by Calvrak
+                      Graphics by Dominus
+
+                 Released at Spring Break 1999
+  This demo can be re - distributed as long as this file goes
+ with it and any uses other than personal and non - profit uses
+           must first be "OKed" by Fusion Industries
+
+         φ Contact us at http://fusion.techcore.com φ
+                φ (C)1999 Fusion Industries φ
+

@@ -1,0 +1,427 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN">
+<!-- saved from url=(0052)http://www.gimlay.org/~andoh/cg/faq/cg-hlsl-faq.html -->
+<HTML><HEAD><TITLE>Cg & HLSL Shading Language FAQ</TITLE>
+<META http-equiv=Content-Type content="text/html; charset=utf-8">
+<META content="A Cg &amp; HLSL Shading Language FAQ" name=description>
+<META content="NVIDIA Cg HLSL Shader" name=keywords>
+<META content="MSHTML 6.00.2800.1276" name=GENERATOR></HEAD>
+<BODY text=#000000 vLink=#cc1699 aLink=#ff0000 link=#3732ff 
+bgColor=#ffffff><SMALL>[TOP] → [CG] → [Cg &amp; HLSL Shading 
+Language FAQ] </SMALL>
+<HR>
+
+<H3><FONT color=red>Cg &amp; HLSL Shading Language</FONT> FAQ (Japanese 
+Version)</H3><SMALL>この FAQ は、NVIDIA Cg と DirectX HLSL に関する情報を提供するものです。 </SMALL>
+<P><SMALL>Last-modified: 04-June-2003 (based on version 0.002)<BR>Japanese 
+version maintained by Yukio Andoh - andoh AT opengl.com<BR><A 
+href="fi-faq-cg.html">Original 
+version</A> maintained by Alex Calvrak<BR></SMALL></P>
+<HR>
+<PRE>■索引： （*印は前回から更新のあった項目）
+===========================================================================
+
+ 1. Cg/HLSL言語
+ 2. プロファイル
+ 3. 意味
+ 4. シェーダー・エントリー・ポイント(main())
+ 5. Vertex シェーダー
+ 6. フラグメント・シェーダー
+ 7. Cg と C/C++ 言語および OpenGL とのインタフェース
+ 8. その他
+ 9. 参照
+10. 参考文献
+11. 変更履歴
+
+-------------------------------------------------
+1. cg/HLSL言語
+-------------------------------------------------
+1.1: nVidia の Cg およびマイクロソフトの HLSL(高次元シェーディング言語)の間の
+     違いは何ですか？
+
+A:　Cg と HLSL は現実的には同じ言語です!
+　　Cg/HLSL は nVidia とマイクロソフトによって共同開発されました。
+　　それらは、ブランディングの目的で異なる名前を持っています。
+　　Cg が DirectXとオープンGLにコンパイルすることができる一方、
+    HLSLはマイクロソフトの DirectX APIの一部で、
+    DirectXへコードを単にコンパイルします、
+　　
+　　この FAQ では、Cg と HLSL は相互に切り替えて使用することができます。
+-------------------------------------------------
+2. プロファイル
+-------------------------------------------------
+2.1: shaderが呼ばれる場合、cgは、どのようにしてvertexまたはフラグメント
+     shaderとしてそれを扱うべきかどうか知りますか？
+
+A:　shaderがロードされる場合、パラメーターのうちの1つはそれがvertexまたは
+　　フラグメントshaderかどうか、プログラマが明示することを可能にします。
+　　さらに、使用される場合、shaderのタイプは指定されます。
+　　例えば(C/C++を使用して):
+
+      ...
+      CGprogram VProgram = cgCreateProgramFromFile(..."vertex_shader.cg"...);
+      CGprofile profile = CG_PROFILE_VP20; // 一般的設定
+      ...
+      void draw_loop()
+      {
+        cgGLBindProgram(VProgram);  // シェーダーを OpenGL に結びつける
+        cgGLEnableProfile(profile); // バーテックスシェーダかフラグメント
+        　　　　　　　　　　　　　　// シェーダを使用していた場合呼び出す 
+          // 描画コードをここに書いてください
+          // ie glBegin(...); glVertex3f(...); glEnd();
+        cgGLDisableProfile(profile); // シェーダーの解放
+      }
+
+2.2: どのプロファイル・タイプがサポートされていますか？
+
+A:　これは、cgプログラミングがコンパイルされたものに依存します、
+　　そしてプログラムが走っているハードウェア。
+　　可能なプロファイルは、cgコンパイラー[1](この記述の時点での)に支援されます:
+　　* DirectX Vertex Shader 2.xプロファイル(vs_2_*)
+　　* DirectXピクセルShader 2.xプロファイル(ps_2_*)
+　　* オープンGL ARB Vertexプログラム・プロファイル(arbvp1)
+　　* オープンGL ARBフラグメントプログラム・プロファイル(arbfp1)
+　　* オープンGL NV_vertex_program 2.0プロファイル(vp30)
+　　* オープンGL NV_fragment_programプロファイル(fp30)
+　　* DirectX Vertex Shader 1.1プロファイル(vs_1_1)
+　　* DirectXピクセルShader 1.xプロファイル(ps_1_*)
+　　* オープンGL NV_vertex_program 1.0プロファイル(vp20)
+　　* オープンGL NV_texture_shaderおよびNV_register_combinersプロファイル(fp20)
+
+　　CGの中のプロファイルはわずかに異なって指定されます。
+　　例えば、vp20プロファイルはCG_PROFILE_VP20と呼ばれます。
+
+2.3: どのプロファイルが使用する最良のプロファイルですか。
+
+A:　それは、望む特徴、開発ハードウェアおよび目標ハードウェアに依存します。
+　　最も高度なプロファイル(vs_2_*、vp30など)の使用はするでしょう、
+　　最もありそう、最も速い、そして最も強力、しかし、
+　　それは最新のハードウェア上で単に走るでしょう。
+
+　　より古いプロファイル(vs_1_*、vp20など)の使用はより古いハードウェア上で
+　　走るだろうが、ハードウェアの制限によりある制限を課するかもしれないし、
+　　完全には最新のハードウェアのために最適化されないかもしれません。
+
+　　最良の方法は、各タイプのshaderのためのコード・パスを持ち、
+　　ランタイムでどのプロファイルを使用するかをそれがどのプロファイルを
+　　サポートすることができるか確かめるためにグラフィックス・ハードウェアを
+　　尋ねることにより選択することでしょう。
+
+-------------------------------------------------
+3. 意味
+-------------------------------------------------
+3.1: なぜ私たちは、パラメーターと変数に意味論を付けますか。
+
+A:　意味論、変数がアクセスするとcgコンパイラーに伝えるヒントである、に、
+　　読まれた、またはshaderが呼ばれる場合、現在のvertex、
+　　色、生地座標などを含んでいる登録に書きます。
+　　意味論なしでは、shadersは状態およびデータと対話することができませんでした、
+　　それ、根本的なグラフィックスsytem(オープンGL/DirectX)提供します。
+
+3.2: 私たちはいつ意味論を使用しますか。
+
+A:　メイン()と共にそうでなければ使用された時、付属の意味論を備えたパラメーター
+　　はcgによって考慮されるだけです、それらが無視されます。
+　　さらに、意味論は機能の返り値に付けることができます。
+
+　　例:
+　　
+      float4 main() : COLOR
+      {
+          return float4(1.0, 1.0, 0.0, 1.0);
+      }
+
+3.3: 何、すべて使用することができる意味論である?
+
+A:　すべてのプロファイルにおいて利用可能な意味論、次のとおりである:
+　　位置、ノーマル、両標準、BLENDINDICES、BLENDWEIGHT、接線、PSIZE、
+　　TEXCOORD0-TEXCOORD7 
+
+　　さらに、下記はプロファイルのうちのいくつかに
+　　利用可能な意味論の部分的なリストです:
+　　色およびCOLOR0、拡散する、COLOR1、反射する、深さ、フォグ 
+
+　　完全で詳述されたリストに関しては、[1]の付録Bを参照してください。
+
+3.4: 何か見張ること、意味論で?
+
+A:　意味論を拘束する意味論および出力を拘束する入力は
+　　単一の構造内に混合することができません。
+
+-------------------------------------------------
+4. シェーダー・エントリー・ポイント(main())
+-------------------------------------------------
+4.1: 特別のデータ構造、フォーマットあるいは変数名がパラメーターを
+　　shadersへ渡すために必要とした何かがありますか。
+
+A:　あるparamentersはそれらに対して意味論境界を持っているに違いありません。
+　　しかし、そうでなければ、shadersを使用する特別の方法はありません。
+
+4.2:私は、shaderコードにメイン()と呼ばれる関数を見出しません!
+　　それはどのように呼ぶことができますか。
+
+A:　デフォルトによって、cgCreateProgramFromFile(...)を呼ぶことは、
+　　cgファイルがメイン()と呼ばれる関数を含むと仮定します。
+
+　　しかしながら、cgCreateProgramFromFile()が、「メイン()」機能の名前の
+　　状態を伝えるパラメーターで呼ばれる限り、shaderプログラム
+　　(「エントリー・ポイント」)のスタートはメイン()と呼ばれる必要がありません。
+
+　　次の例において、メイン()関数は「MyMain()」と呼ばれます、
+　　また、私たちはcgを伝えます、それ、いつ、cgCreate()が呼ばれます。
+
+      For example,
+      MyShader.cg:
+      void MyMain(...) {}
+
+      MyCode.cpp:
+      ...
+      CGprogram Program = cgCreateProgramFromFile(context, 
+                                                  CG_SOURCE,
+                                                  "MyShader.cg",
+                                                  profile,
+                                                  "MyMain",
+                                                  NULL );
+      ...
+
+4.3: nVidiaの例のうちのほとんどで、私は、structがshaderの主要な
+　　機能に渡されるのを見ます。
+　　cgは、どのように異なるパラメーターを含んでいるstructを扱いますか。
+　　また、いくつかのパラメーターが与えられない場合、それは何を行いますか。
+
+      For example,
+
+      struct appdata
+      {
+          float4 position   : POSITION;
+          float3 normal     : NORMAL;
+          float3 color      : DIFFUSE;
+          float3 TestColor  : SPECULAR;
+      };
+
+      struct vfconn
+      {
+          float4 pos : POSITION;
+          float4 col0 : COLOR0;
+      };
+
+      void main(appdata IN, ...)
+      {
+        vfconn OUT;
+        ...
+        return OUT;
+      }
+
+A:　structのメンバーは意味論を指定します。それは、根本的な
+　　グラフィックス・システム(オープンGL/DirectX)にshaderコード中の変数を
+　　接続します。
+
+　　例えば、値が読まれるPOSITION意味的な手段、登録、それはshaderに
+　　渡されているvertexの歴史的相同の位置を占めます。
+　　利益は機能にどんなstructあるいはパラメーターも渡すことができるという
+　　ことです。
+
+      struct mydata
+      {
+        float4 position : POSITION;
+        float3 color    : DIFFUSE;
+      };
+      void main(mydata m) {...}
+
+　　無効のメイン(mydata m){...}は機能に渡されます。次に、機能は
+　　単にアクセスすることができ、根本的なグラフィックス・システム
+　　(OpenGL/DirectX)からのPOSITIONとDIFFUSEの価値を含んでいる登録を持った
+　　データ仲間を操作することができるでしょう。
+
+　　これは、さらにその機能が他の登録(例えばCOLOR、TEXCOORD0)にアクセスし、
+　　修正することができないことを意味します。
+
+4.4: なぜ、行う、shaders間のそれらのデータを渡し返すために使用
+　　　structsをnVidiaする?
+
+A:　その動機づけは、任意のプログラミング言語(C/C++/Javaのような)の中で
+　　structsを使用するのと同じことです。
+　　もし望まれれば使用されることは利用可能です。しかし、それは必要とされません。
+
+4.5:主要な()に意味論を備えたパラメーターを含んでいるstructを
+　　渡さなければなりませんか。
+
+A:　いいえ。
+　　それらはパラメーターとしてまた渡すことができます。
+　　例:
+      void main( float4 color : COLOR ) {}
+
+4.6: nVidiaの例のうちのほとんどでは、それらが、「appdata IN」のような変数を
+　　使用します。「vfconn OUT。」
+　　変数名はINとOUTと命名されなければなりませんか。
+
+A:　それが予約のキーワードでない限り、変数名は何でもでありえます。
+　　次のことを注目する「の中で」そして「外に」キーワードです。
+　　変数名はケース敏感です。
+
+4.7:キーワードとの前の質問(4.6)の関係であるもの「の中で。」「内外に」
+　　および「外に」?
+　　データがCでのように類似に渡され返すことができる場合、
+　　なぜそれらは必要ですか。
+
+A:　キーワードは便宜の問題のように利用可能です。
+　　したがって、パラメーターはすべて関数プロトタイプにありえます。
+
+　　キーワード「の中で」shaderが呼ばれる場合パラメーターが入力をとるcgを
+　　伝えるパラメーターのための修飾語です。
+
+　　同様に、修飾語は、パラメーターが出力を含んでいるcgを「」伝えます、shader。
+　　最後に、「inout」は入力および出力の両方を含むことができます。
+
+      For example:
+      
+      void main( in  float4 inPos  : POSITION,
+                 out float4 outColor: COLOR )
+
+      {
+        float4 newPos = inPos + /* ... */;
+        outColor = /* ... */
+      }
+
+-------------------------------------------------
+5. バーテックス・シェーダー
+-------------------------------------------------
+5.1: vertex shadersがとることができるパラメーターのタイプ上にいくらかの制限が
+　　ありますか。
+
+A:　短い答え:いいえ。
+
+　　長い答え:
+　　ただ一つの制限は、与えられたshaderについては、出力変数のために入力変数の
+　　ために、および一度変数に割り当てられた意味論を一度だけ使用することができる
+　　ということです。
+
+5.2: vertex shadersの返り値の上にいくらかの制限がありますか。
+
+A:　Vertex shadersは、POSITIONを備えた4-コンポーネント(xyzw)vertexを返すに
+　　違いありません、拘束、意味的、ラスタライザーはそれを使用します。
+　　それはstructの内に、あるいは使用により返すことができます、
+　　その「外に」パラメーター・リスト中のキーワード。
+
+-------------------------------------------------
+6. フラグメント・シェーダー
+-------------------------------------------------
+6.1: フラグメント・シェーダーがとることができるパラメーターのタイプ上にいくらかの制限が
+　　ありますか。
+
+A:　短い答え:いいえ。
+
+　　長い答え:
+　　ただ一つの制限は、与えられたshaderについては、出力変数のために入力変数の
+　　ために、および一度変数に割り当てられた意味論を一度だけ使用することができる
+　　ということです。
+
+6.2: フラグメント・シェーダーの返り値の上にいくらかの制限がありますか。
+
+A:　フラグメント・シェーダーは、COLORで4つのコンポーネント(rgba)を備えた色を返すに
+　　違いありません、拘束、意味的、そして自由にDEPTHを備えた
+　　深さコンポーネント、拘束、意味的。
+　　それはstructの内に、あるいは使用により返すことができます、
+　　その、外にパラメーター・リスト中のキーワード。
+
+-------------------------------------------------
+7. Cg と C/C++ 言語および OpenGL とのインタフェース
+-------------------------------------------------
+7.1: C/C++からアクセスされたcgのパラメーターはどうですか。
+
+A:　cgGetNamedParameter()の使用によって。
+　　次の質問に従う例を参照してください。
+　　パラメーターにアクセスする追加の方法は[1]で見つけることができます。
+
+7.2: cgセット中のパラメーターはどうですか。
+
+A:　cgGLSetParameter{1234}{fdv}()(それはオープンGLに似ている指定する協定を
+　　使用する)の使用によって。
+　　データをセットする追加の方法(それらは[1]で見つけることができる)があります。
+
+　　例えば、次のCコード断片は、変数へのハンドルを作成します「拡散する」ことを
+　　cgプログラム中で呼び、その値をセットする、に(1、0、0)(それは赤い)。
+
+      ...
+      // assume valid Cg program source file and create a handle to it
+      CGprogram Program = cgCreateProgramFromFile(...);
+      
+      // "glue" DiffuseParam to the parameter named "Diffuse" in the Cg code
+      CGparameter DiffuseParam = cgGetNamedParameter(Program, "Diffuse");
+      
+      // Use "DiffuseParam" to update the value in the Cg shader code
+      cgGLSetParameter3f(DiffuseParam, 1,0,0);
+      ...
+
+7.3: いつC/C++/OpenGLからcgプログラムを呼ばなければなりませんか。
+
+A:　あなたが、引きループ(glBegin()およびglEnd()に似ている)の終わりにshaderが
+　　適用され無効になることを望むところで、cgプログラムは図面ループ中で
+　　呼ばれるべきです。
+
+　　例:
+      void draw()
+      {
+        cgGLBindProgram( program );   // シェーダーのアタッチ
+        cgGLEnableProfile( profile ); // バーテックスフラグメントシェーダの指定
+
+          // 描画コードをここに記述します
+          glBegin(GL_TRIANGLES);
+            glColor3f(...);
+            glVertex3fv(...);
+          glEnd();
+
+
+        cgGLDisableProfile(m_vertShader.profile); // シェーダーの停止
+
+-------------------------------------------------
+8. その他
+-------------------------------------------------
+8.1: 私はどのようにコメントを書くことができますか。
+
+A:　スタイルが支援されるとコメントするC/C++
+　　(それは単一のライン・コメント(//)およびマルチラインコメント
+　　(/*。 ..*/)である)。
+
+　　例：
+      float4 pos; // これはコメントです。
+      float4 dif; /* これもコメントです。 */
+      float4 col; /* これは複数行に
+                     またがるコメントです。 */
+
+-------------------------------------------------
+9. 参照
+-------------------------------------------------
+このFAQの中のほとんどのこの情報は[1]に、
+より非常に詳しく見つけることができます。
+
+www.nVidia.com/cg
+http://www.cgshaders.org/
+
+-------------------------------------------------
+10. 参考文献
+-------------------------------------------------
+[1] CGツールキットユーザーズマニュアル (Cg_Toolkit.pdf)
+-------------------------------------------------
+11. 変更履歴
+-------------------------------------------------
+2003年6月03日: 7.3 の質問に小さな修正
+2003年5月30日: 初版作成
+
+-------------------------------------------------------------------------------
+
+この FAQ は Alex Calvrak 氏が書かれたものを日本語訳したものです。
+
+コメント、追加、修正は、以下に送ってください（英文）： 
+Alex Calvrak
+
+日本語版に関するコメント、追加分、修正に関しては以下に送ってください：
+Yukio Andoh andoh AT opengl.com
+
+</PRE>
+<HR>
+<FONT 
+size=-3>本文書の作成には万全を期しますが、明示、暗黙を問わずこの文書の内容に関してはいかなる保証も適用しません。内容に誤りがあり、またこの文書によって、不利益を被っても、作者は一切関知いたしません。リンクは自由にしてください。無断転載は禁止します。この文書中の登録商標は、一般にその所有者のものです。この文章は、英語文章である原文をもとに、日本の 
+Cg / HLSL のプログラマにとって有益であると思われる情報を付加しながら和訳したものです。 </FONT>
+<P><FONT size=-3>All rights reserved. All pages Transcopyright 2003 Yukio Andoh 
+- andoh AT opengl.com<BR><STRONG>All rights 
+reserved. All pages (C)2003 Fusion Industries and Alex Calvrak<BR></STRONG></FONT></P></BODY></HTML>

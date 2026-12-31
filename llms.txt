@@ -1,0 +1,24 @@
+# Fusion Industries Archive
+
+> Every design of fusionindustries.com from 1998 to 2004, restored from the original files and served as static pages. Fusion Industries was a small group making demos, graphics programming tutorials and game-development news; the site later carried Alex "Calvrak"'s graphics research and weblog.
+
+Each version opens exactly as it looked at the time, with its frames, tracker music and period HTML. Pages written in PHP were rendered once and saved as plain HTML; dropdown menus became lists of links. Email addresses were removed. Links to pages that did not survive lead to a short "Not in the archive" page. The archive has 655 pages; the full list is in the sitemap.
+
+## Versions
+
+- [v1.56, Dec 1998 – Feb 1999](https://www.fusionindustries.com/archive/v1.56/): The first full site. Framed layout, blue dots that swirl around your mouse in Netscape 4, and a choice of tracker music in the sidebar.
+- [1998 redesign (never launched), Dec 1998](https://www.fusionindustries.com/archive/1998-redesign/): An unfinished one-page draft that takes “a turn for the brighter”.
+- [v2.00 prototype (never launched), Feb 1999](https://www.fusionindustries.com/archive/v2.00-prototype/): A redesign that didn't ship: rounded menu tabs and a binary-code banner.
+- [v2.00, Jun 1999](https://www.fusionindustries.com/archive/v2.00/): The version 2 that did launch, with header, content and footer frames.
+- [v2.20a, Jul 1999](https://www.fusionindustries.com/archive/v2.20a/): The “New Look” of July 1999: a stone texture, a countdown to 2000, and Quake III console command lists.
+- [v2.20b, Nov 1999 – early 2000](https://www.fusionindustries.com/archive/v2.20b/): The site that was live on 31 Dec 1999, wishing everyone a happy 1900.
+- [v3.00 (never launched), Built for 1 Jan 2000](https://www.fusionindustries.com/archive/v3.00/): A slate-blue IE5-only redesign meant for the new millennium. It never went live.
+- [v3.5e, Jun 2000](https://www.fusionindustries.com/archive/v3.5e/): The first PHP version: news from a flat file, the metal header, hosted at Mindspring.
+- [v3.5f, Dec 2000](https://www.fusionindustries.com/archive/v3.5f/): Saved by a web crawl at the time, with E3 2000 photo galleries.
+- [v3.5g → final, 2001 – Dec 2004](https://www.fusionindustries.com/): “Graphics Research and Development”: Cg and HLSL articles, GDC and E3 galleries, and Alex’s weblog.
+
+## Optional
+
+- [Demos](https://www.fusionindustries.com/archive/demos/): the group's DOS demos from 1998 and 1999, running in the browser.
+- [Archive home](https://www.fusionindustries.com/archive/): timeline of the versions with period screenshots.
+- [Sitemap](https://www.fusionindustries.com/sitemap.xml): every page in the archive.

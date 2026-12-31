@@ -1,0 +1,212 @@
+<html><head><title>:: Fusion Industries :: Fire Tutorial ::</title>
+<meta http-equiv=pragma content=no-cache>
+<META name="description" content="Computer graphics research and development, tutorials, and demos">
+<META name="keywords" content="Game developer, Demos, OpenGL, DirectX, Graphics, Mp3, DOOM III, DOOM 3, GDC, E3, shaders, Cg, HLSL, research">
+<META name="copyright" content="(c)1998-2003 Fusion Industries">
+<style type=text/css>
+<!--
+a:link, a:visited { text-decoration: none }
+a:hover { text-decoration: underline overline }
+body           { font-family: Arial,Helvetica,Sans-Serif; margin-left: 0pt; margin-right: 0pt; margin-top: 0pt; margin-bottom: 0pt; scrollbar-face-color: 727272; scrollbar-shadow-color: #727272; scrollbar-highlight-color: #727272; scrollbar-3dlight-color: #A2A2A2; scrollbar-darkshadow-color: #424242; scrollbar-track-color: #000000; scrollbar-arrow-color: #000000 }input.text     { background-color: #000000; border-bottom: #999999 1px solid; border-left: #999999 1px solid; border-right: #999999 1px solid; border-top: #999999 1px solid; color: #BBBBBB; font-family: tahoma; font-size: 10pt}
+input.smbutton { background-color: #000000; border-bottom: #000000 0px solid; border-left: #000000 0px solid; border-right: #000000 0px solid; border-top: #000000 0px solid; color: #BBBBBB; font-family: tahoma; font-size: 9pt; font-weight: bold}
+-->
+</style>
+</head>
+<body bgcolor=#000000 text=#BBBBBB link=#DDDDDD vlink=#DDDDDD alink=>
+<font face=helvetica, sans-serif, verdana>
+<center>
+
+<table cellpadding=0 cellspacing=0 border=0>
+  <tr>
+    <td colspan=9><a href="../../../../index.html" ><img src="../../../../backimg/Title_Top01.jpg" width=714 height=49 border=0></a></td>
+  </tr>
+  <tr>
+    <td><img src="../../../../backimg/Title_Mid01.jpg" width=99 height=15 border=0></td>
+    <td><a  href="../../../../index.html"                     ><img src="../../../../backimg/Title_Mid02.jpg" width=59 height=15  border=0></a></td>
+    <td><a  href="../../../links.html"                    ><img src="../../../../backimg/Title_Mid03.jpg" width=54 height=15  border=0></a></td>
+    <td><a  href="../../../../archive/"           ><img src="../../../../backimg/Title_Mid04.jpg" width=79 height=15  border=0></a></td>
+    <td><a  href="../../../../downloads/download.html"               ><img src="../../../../backimg/Title_Mid05.jpg" width=108 height=15  border=0></a></td>
+    <td><a  href="../../../projects/projects.html"        ><img src="../../../../backimg/Title_Mid06.jpg" width=91 height=15  border=0></a></td>
+    <td><a  href="../../../images/gallery/gallery.html"   ><img src="../../../../backimg/Title_Mid07.jpg" width=80 height=15  border=0></a></td>
+    <td><a  href="../../lore.html"                ><img src="../../../../backimg/Title_Mid08a.jpg" width=97 height=15 border=0></a></td>
+    <td><img src="../../../../backimg/Title_Mid09.jpg" width=47 height=15 border=0></td>
+  </tr>
+  <tr>
+    <td><img src="../../../../backimg/Title_Lwr01.jpg" width=99 height=17 border=0></td>
+    <td colspan=8></td>
+  </tr>
+</table>
+<br>
+<!-- No header name specified --><br>
+
+<table width="720">
+  <tr>
+    <td align="center">
+
+<!-- Updated Feb 25, 2003 by AD -- removed forms -->
+
+<center>
+<table width="100%">
+  <tr>
+
+    <td align="left" valign="top">
+      Tutorials
+      <ul>
+        <li><a href="fi-matrixmath.html">Matrix Math</a></li>
+        <li><a href="fi-lisp.html">Lisp Tutorial</a></li>
+        <li><a href="fi-fire.html">Fire Tutorial</a></li>
+        
+      </ul>
+    </td>
+
+    
+    <td align="left" valign="top">
+      Articles
+      <ul>
+        <li><a href="../articles/fi-software-design.html">Software Design</a></li>
+        <li><a href="../articles/fi-reading-papers.html">Reading Technical Papers (NEW)</a></li>
+        <li><a href="../articles/fi-faq-cg.html">Cg and HLSL FAQ</a></li>
+      </ul>
+    </td>
+
+    <td align="left" valign="top">
+      Misc
+      <ul>
+        <li><a href="../../misc/words.html">Words</a></li>
+        <li><a href="../../misc/e-i-pi-1-proof.html">Proof: e ^ (i * pi) + 1 = 0</a></li>
+      </ul>
+    </td>
+
+  </tr>
+</table>
+</center>
+
+<p>
+<p>
+      <table cellpadding="0" cellspacing="0" border="0" align="center">
+        <tr>
+          <td>
+            <table cellpadding="0" cellspacing="0" border="0" align="center">
+              <tr>
+                <B><FONT size=4>Fire Tutorial (VGA)</FONT></B>&nbsp;
+                <FONT size=-2>[Sunday, May 31st, 1998 - Alex "Calvrak"]</FONT>
+              </tr>
+              <tr><td colspan="2"><img src="../../../images/HorzRule.jpg" width=698 height=3 border="0"></td></tr>
+            </table>
+          </td>
+        </tr>
+        <tr>
+          <td>
+          <font face="helvetica, sans-serif, verdana"><br>
+
+      <p align="justify">
+
+      The fire effect is a relatively simple one and looks good when done right.
+      I remember the first time I heard about and saw the fire effect. Two guys
+      were arguing on Omicron Theta (a great BBS that went down in 1996) about
+      who could code the faster and better fire. I downloaded both and they
+      absolutly amazed me! I couldn't figure out how it was done. Another two
+      years went by and I finally taught myself enough stuff to do demo coding.
+      I look at some tutorials from the
+      <a href = "https://www.hornet.org" target=_blank>Hornet Archive</a> and read over the
+      theory behind it. It also helped to see some code to see how it was
+      actually done. Most of the source out there is in assembler, which is good
+      for a nice, fast effect, but I found that it was very confusing to figure
+      out what was going on. I found some C source and that made everything much
+      easier to understand. I liked the fire effect so much that I used it as a
+      common element in our first demo ;)
+
+      <p align="justify">
+
+      The fire effect consists of two parts, the seed and the blur. The
+      palette also plays a big part in this. The fire effect is really just an
+      averaging routine. If we take four numbers and average them, we will get a
+      number that is less than the greatest value put in.
+      For example, averaging 1,2,3 will give us (1+2+3)/3 = 2 <br>
+      If we consider these values to be degrees of "hotness", then averaging the hot
+      colors with the surrounding colors will gives us the resulting mixed color.
+      This is the main idea behind the fire effect.
+
+      <p align="justify">
+
+      We set up the palette with a gradient, with 0 being the "coolest" color
+      and 255 being the "hottest" color. In a typical fire, 0 is black, 255 is white,
+      and a gradient of black->red->yellow->white is between 0 and 255.
+
+      <p align="justify">
+
+      Next we "seed" the bottom few lines of our double buffer with
+      white(255). We also place a few lines with random colors to help create
+      turbulence in the fire. For each pixel we find the average value of the pixels
+      around it and plot the average value to the screen. This means that when we get
+      a really "hot" pixel (255) and average it with some cooler pixels (23, 56, 98),
+      then the pixel will cool down (to 208). We move it up on the screen to make the
+      flames move towards the sky. If we do this for every pixel we get a fire!
+
+      <p align="justify">
+
+      The basic algorithm goes like this:
+
+      <pre>
+      while(!kbhit()){
+      fill bottom of double buffer with white and random colors
+      for(y=0; y<200; y++)
+        for(x=0; x<320; x++){
+          average the colors
+          plot the average color 1 pixel above the current pixel
+        }
+      copy everything except the bottom "seed" lines to the screen
+      }
+      </pre>
+
+      <p align="justify">
+
+      This program uses a double buffer, which is an area in RAM to which all the
+      drawing is done and then is copied to the screen. This allows you to do all
+      the messy work in one place (such as averaging all the pixels and replotting
+      them) and show the final result on the screen.
+
+      <p align="justify">
+
+      I purposely removed most of the optimizations for sake of clarity.
+      Things to try:
+      <menu>
+        <li>Optimize it ;)
+        <li>Changing the number and locations of pixels used in blurring
+        <li>Offsetting the plotting place by a value,
+          i.e. double_buffer[320*y + x - 160] = average_value
+               looks pretty interesting
+        <li>different colors (i.e. a grey palette looks like smoke...)
+        <li>drawing other things to the double buffer and applying the fire effect
+          (refer to <a href = "../../../../downloads/files/fi_intro.zip">fi_intro.zip </a>for an example)
+      </menu>
+      <img src="../../../images/HorzRule.jpg" width=698 height=3 border="0"><br><br>
+      The zip file includes the executable fire effect plus the source code, which
+      has been heavily commented, as well as this tutorial that you're reading right
+      now. <br>
+      <li><a href = "../../../../downloads/files/fi_fire.zip">Download </a> the Fusion Industries Fire tutorial
+      (<a href = "../../../../downloads/files/fi_fire.zip">fi_fire.zip</a>) <br>
+      <li>View the source <a href = "fi_fire.c">fi_fire.c</a>.
+
+        </font><br><br>
+        </td>
+        </tr>
+
+      </table>
+
+<center>
+<img  src= "../../../images/HorzRule.jpg" width=698 height=3><br><br>
+[  <a href="../../../../index.html"                    >News</a>
+|| <a href="../../../links.html"                   >Links</a>
+|| <a href="../../../../archive/"          >Archives</a>
+|| <a href="../../../../downloads/download.html"              >Downloads</a>
+|| <a href="../../../projects/projects.html"       >Projects</a>
+|| <a href="../../../images/gallery/gallery.html"  >Gallery</a>
+|| <a href="../../lore.html"               >Lore, etc</a>
+]<br>
+</center>
+
+    </td>
+  </tr>
+</table>
+</body></html>
