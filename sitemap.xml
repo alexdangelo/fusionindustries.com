@@ -2,19 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://fusionindustries.com/archive/</loc></url>
   <url><loc>https://fusionindustries.com/archive/demos/</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v1.56/bar.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/contest.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v1.56/index3.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v1.56/info.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v1.56/side.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/title.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v1.56/FusionDEV/footer.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/FusionDEV/index2.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v1.56/FusionDEV/index3.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v1.56/FusionDEV/left.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/FusionDEV/main.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v1.56/FusionDEV/title.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/content/about.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/content/codenews.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/content/contest.htm</loc></url>
@@ -30,13 +22,9 @@
   <url><loc>https://fusionindustries.com/archive/v1.56/content/arch/arch.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/content/arch/arch01.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/content/arch/arch02.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v1.56/content/arch/blank.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/content/arch/codearch01.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v1.56/content/arch/select.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/content/audio/244.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v1.56/content/audio/bluebox.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/content/audio/none.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v1.56/content/gallery/bar.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/content/gallery/gal2d.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/content/gallery/gal3d.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/content/gallery/galani.htm</loc></url>
@@ -46,12 +34,7 @@
   <url><loc>https://fusionindustries.com/archive/v1.56/content/gallery/icecon.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/content/gallery/new.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v1.56/pusher/</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00/footer.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00/header.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00/</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00/index3.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00/infobar.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00/side.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00/content/bio.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00/content/codenews.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00/content/download.htm</loc></url>
@@ -62,14 +45,10 @@
   <url><loc>https://fusionindustries.com/archive/v2.00/content/arch/arch01.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00/content/arch/arch02.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00/content/arch/arch03.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00/content/arch/blank.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00/content/arch/codearch01.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00/content/arch/select.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00/content/arch/gallery/icecon.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00/content/audio/244.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00/content/audio/bluebox.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00/content/audio/none.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00/content/gallery/bar.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00/content/gallery/gal2d.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00/content/gallery/gal3d.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00/content/gallery/galani.htm</loc></url>
@@ -82,14 +61,9 @@
   <url><loc>https://fusionindustries.com/archive/v2.00/content/projects/spark/spark01.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00/failed/indxOLD.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00/failed/other.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00-prototype/base.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/baseline.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00-prototype/header.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00-prototype/index3.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/indxOLD.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00-prototype/info.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00-prototype/side.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/about.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/codenews.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/contest.htm</loc></url>
@@ -105,13 +79,9 @@
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/arch/arch.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/arch/arch01.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/arch/arch02.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/arch/blank.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/arch/codearch01.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/arch/select.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/audio/244.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/audio/bluebox.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/audio/none.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/gallery/bar.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/gallery/gal2d.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/gallery/gal3d.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/gallery/gallery.htm</loc></url>
@@ -119,42 +89,33 @@
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/gallery/icecon.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.00-prototype/content/gallery/new.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.20a/side_ind.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.20a/content/404.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/codenews.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/download.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/firetut.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/links.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/main.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/q3aStuff.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.20a/content/side.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/arch/arch.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/arch/arch01.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/arch/arch02.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/arch/arch03.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/arch/arch04.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.20a/content/arch/blank.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/arch/codearch01.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.20a/content/arch/select.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/arch/gallery/icecon.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/audio/armani.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/audio/aryx.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/audio/bluebox.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/audio/futured.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.20a/content/audio/none.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/gallery/gal2d.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/gallery/gal3d.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/gallery/gallery.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/gallery/galmain.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/gallery/galmisc.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/gallery/galogos.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.20a/content/gallery/gtop.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/gallery/</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/images/</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20a/content/projects/spark/spark01.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.20b/side_ind.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.20b/content/404.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/calibrate.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/download.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/firetut.htm</loc></url>
@@ -163,41 +124,30 @@
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/main.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/pi.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/q3aStuff.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.20b/content/side.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/arch/arch.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/arch/arch01.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/arch/arch02.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/arch/arch03.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/arch/arch04.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/arch/arch05.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.20b/content/arch/blank.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/arch/codearch01.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/arch/codearch02.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.20b/content/arch/select.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/arch/gallery/icecon.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/audio/armani.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/audio/aryx.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/audio/bluebox.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/audio/futured.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.20b/content/audio/none.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/gallery/gal2d.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/gallery/gal3d.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/gallery/gallery.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/gallery/galmain.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/gallery/galmisc.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/gallery/galogos.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v2.20b/content/gallery/gtop.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/gallery/</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/images/</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/projects/spark/spark01.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v2.20b/content/projects/tshirts/tshirts.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v3.00/frm-lwr-right.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v3.00/frm-lwr.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v3.00/frm-main.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v3.00/frm-upr.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v3.00/sidebar.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v3.00/spacer.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/content/links.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/content/news.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/content/q3aStuff.htm</loc></url>
@@ -208,10 +158,8 @@
   <url><loc>https://fusionindustries.com/archive/v3.00/content/arch/arch03.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/content/arch/arch04.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/content/arch/arch05.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v3.00/content/arch/blank.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/content/arch/codearch01.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/content/arch/codearch02.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v3.00/content/arch/select.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/content/arch/gallery/icecon.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/content/flyovers/calibrate.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/content/flyovers/joinFI.htm</loc></url>
@@ -221,7 +169,6 @@
   <url><loc>https://fusionindustries.com/archive/v3.00/content/gallery/galmain.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/content/gallery/galmisc.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/content/gallery/galogos.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v3.00/content/gallery/gtop.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/content/gallery/</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/content/projects/spark/spark01.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.00/content/projects/tshirts/tshirts.htm</loc></url>
@@ -234,9 +181,7 @@
   <url><loc>https://fusionindustries.com/archive/v3.5e/content/arch/arch.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5e/content/arch/arch01.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5e/content/arch/arch02.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v3.5e/content/arch/blank.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5e/content/arch/codearch01.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v3.5e/content/arch/select.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5e/content/archive/arch01.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5e/content/archive/arch02.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5e/content/archive/arch03.htm</loc></url>
@@ -244,10 +189,8 @@
   <url><loc>https://fusionindustries.com/archive/v3.5e/content/archive/arch05.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5e/content/archive/arch06.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5e/content/archive/archive.html</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v3.5e/content/archive/blank.html</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5e/content/archive/codearch01.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5e/content/archive/codearch02.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v3.5e/content/archive/select.html</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5e/content/flyovers/calibrate.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5e/content/flyovers/joinFI.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5e/content/images/gallery/gal2d.html</loc></url>
@@ -317,9 +260,7 @@
   <url><loc>https://fusionindustries.com/archive/v3.5f/content/arch/arch.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5f/content/arch/arch01.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5f/content/arch/arch02.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v3.5f/content/arch/blank.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5f/content/arch/codearch01.htm</loc></url>
-  <url><loc>https://fusionindustries.com/archive/v3.5f/content/arch/select.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5f/content/gallery/icecon.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5f/content/images/gallery/gallery.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/v3.5f/content/images/gallery/photos/e3-1999/</loc></url>
@@ -434,9 +375,7 @@
   <url><loc>https://fusionindustries.com/content/lore/code/articles/fi-faq-cg-japanese.html</loc></url>
   <url><loc>https://fusionindustries.com/content/arch/arch03.htm</loc></url>
   <url><loc>https://fusionindustries.com/archive/1998-redesign/</loc></url>
-  <url><loc>https://fusionindustries.com/content/arch/blank.htm</loc></url>
   <url><loc>https://fusionindustries.com/content/arch/codearch01.htm</loc></url>
-  <url><loc>https://fusionindustries.com/content/arch/select.htm</loc></url>
   <url><loc>https://fusionindustries.com/content/archive/codearch02.htm</loc></url>
   <url><loc>https://fusionindustries.com/content/archive/projects/tshirts/tshirts.htm</loc></url>
   <url><loc>https://fusionindustries.com/content/flyovers/calibrate.htm</loc></url>
